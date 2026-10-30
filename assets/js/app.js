@@ -280,14 +280,37 @@ class TotemKioskApp {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const navEl = e.target.closest('[data-nav-target], [data-product-target]');
-      if (!navEl) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const target = navEl.getAttribute('data-nav-target') || navEl.getAttribute('data-product-target');
-      if (target) this.navigateTo(target);
+      if (e.key === 'Enter' || e.key === ' ') {
+        const navEl = e.target.closest('[data-nav-target], [data-product-target]');
+        if (!navEl) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const target = navEl.getAttribute('data-nav-target') || navEl.getAttribute('data-product-target');
+        if (target) this.navigateTo(target);
+        return;
+      }
+
+      // Navegación con flechas para pantallas showcase de software
+      const activeShowcase = document.querySelector('.screen-software-showcase.active');
+      if (activeShowcase) {
+        if (e.key === 'ArrowRight') {
+          const nextBtn = activeShowcase.querySelector('.showcase-arrow-next:not(.disabled), .btn-highlight, .btn-finish');
+          if (nextBtn) {
+            const target = nextBtn.getAttribute('data-nav-target');
+            if (target) this.navigateTo(target);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          const prevBtn = activeShowcase.querySelector('.showcase-arrow-prev:not(.disabled), .showcase-quick-nav .showcase-nav-pill-btn:not(.disabled):not(.btn-highlight):not(.btn-finish)');
+          if (prevBtn) {
+            const target = prevBtn.getAttribute('data-nav-target');
+            if (target) this.navigateTo(target);
+          }
+        }
+      }
     });
+
+    // Gestos táctiles de deslizamiento (Swipe) para pantallas de software
+    this.setupShowcaseSwipeGestures();
 
     // Fin de video en el reproductor secuencial
     if (this.dom.video) {
@@ -308,6 +331,50 @@ class TotemKioskApp {
 
     // Gestor de Administración Oculto (Long press de 2 segundos en el logo o clic en badge)
     this.setupAdminTrigger();
+  }
+
+  /**
+   * Configura soporte para gestos táctiles de deslizamiento (Swipe) en las pantallas showcase de productos
+   */
+  setupShowcaseSwipeGestures() {
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+
+    document.addEventListener('pointerdown', (e) => {
+      const showcase = e.target.closest('.screen-software-showcase');
+      if (!showcase) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = Date.now();
+    }, { passive: true });
+
+    document.addEventListener('pointerup', (e) => {
+      const showcase = e.target.closest('.screen-software-showcase');
+      if (!showcase) return;
+      const deltaX = e.clientX - startX;
+      const deltaY = e.clientY - startY;
+      const deltaTime = Date.now() - startTime;
+
+      // Umbral de swipe: al menos 45px en el eje horizontal, menos de 550ms y predominantemente horizontal
+      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3 && deltaTime < 550) {
+        if (deltaX < 0) {
+          // Deslizar izquierda -> Avanzar a la siguiente pantalla
+          const nextBtn = showcase.querySelector('.showcase-arrow-next:not(.disabled), .showcase-quick-nav .btn-highlight, .showcase-quick-nav .btn-finish');
+          if (nextBtn) {
+            const target = nextBtn.getAttribute('data-nav-target');
+            if (target) this.navigateTo(target);
+          }
+        } else {
+          // Deslizar derecha -> Retroceder a la pantalla anterior
+          const prevBtn = showcase.querySelector('.showcase-arrow-prev:not(.disabled), .showcase-quick-nav .showcase-nav-pill-btn:not(.disabled):not(.btn-highlight):not(.btn-finish)');
+          if (prevBtn) {
+            const target = prevBtn.getAttribute('data-nav-target');
+            if (target) this.navigateTo(target);
+          }
+        }
+      }
+    }, { passive: true });
   }
 
   /**

@@ -14,7 +14,7 @@
     rel="stylesheet">
 
   <!-- Estilos del Tótem -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261030l">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261030m">
 </head>
 
 <body>
@@ -560,7 +560,7 @@
                 </div>
               </article>
 
-              <article class="software-product-item" data-module="carteleria">
+              <article class="software-product-item software-product-clickable" data-module="carteleria" data-nav-target="screen-software-carteleria-1" tabindex="0" role="button" aria-label="Abrir Cartelería Digital">
                 <div class="software-item-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -570,7 +570,10 @@
                   </svg>
                 </div>
                 <div class="software-item-body">
-                  <h3 class="software-item-title">Cartelería Digital</h3>
+                  <div class="software-item-title-row">
+                    <h3 class="software-item-title">Cartelería Digital</h3>
+                    <span class="software-item-pill-badge">Ver 3 pantallas ➔</span>
+                  </div>
                   <p class="software-item-desc">Herramienta profesional de gestión de contenidos para informar o entretener.</p>
                 </div>
               </article>
@@ -727,6 +730,368 @@
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
             <span>Volver a Nuestros Productos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           5.1 SUB-PANTALLA: CARTELERÍA DIGITAL - PANTALLA 1 DE 3 (Beneficios)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-carteleria-1" data-product="carteleria" data-step="1" aria-label="Cartelería Digital - Pantalla 1 de 3: Beneficios e Impacto">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Título, Pestañas e Indicador Numérico "1 de 3" -->
+          <header class="showcase-header">
+            <div class="showcase-title-group">
+              <div class="showcase-badge-row">
+                <span class="showcase-badge">e-Flow Signage</span>
+                <span class="showcase-badge-sub">Módulo de Software</span>
+              </div>
+              <h1 class="showcase-title">Cartelería Digital</h1>
+            </div>
+
+            <!-- Navegación de Pestañas / Pasos Interactivos -->
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Cartelería Digital">
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-carteleria-1" aria-current="page">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-carteleria-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Contenidos</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-carteleria-3">
+                <span class="step-badge">3</span>
+                <span class="step-label">¿Cómo funciona?</span>
+              </button>
+            </nav>
+
+            <!-- Indicador Numérico Destacado: 1 de 3 -->
+            <div class="showcase-counter-badge" title="Página 1 de 3">
+              <span class="counter-label">PANTALLA</span>
+              <span class="counter-value"><strong class="counter-current">1</strong> <span class="counter-divider">de</span> 3</span>
+            </div>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior (Deshabilitado en pantalla 1) -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev disabled" aria-label="Pantalla anterior" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-carteleria-2" role="button" tabindex="0" title="Tocar imagen para ir a pantalla 2">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/carteleria digital/Carteleria 1.png" alt="e-Flow Cartelería Digital - Beneficios e Impacto" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 2</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next" data-nav-target="screen-software-carteleria-2" aria-label="Siguiente: Pantalla 2 de 3 (Contenidos)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra Rápida de Acciones / Stepper Móvil / Kiosco -->
+          <div class="showcase-quick-nav">
+            <button type="button" class="showcase-nav-pill-btn disabled" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Anterior</span>
+            </button>
+
+            <div class="showcase-dots-indicator" aria-label="Indicador de página 1 de 3">
+              <button type="button" class="showcase-dot active" data-nav-target="screen-software-carteleria-1" aria-label="Pantalla 1 de 3" title="Pantalla 1: Beneficios"></button>
+              <button type="button" class="showcase-dot" data-nav-target="screen-software-carteleria-2" aria-label="Pantalla 2 de 3" title="Pantalla 2: Contenidos"></button>
+              <button type="button" class="showcase-dot" data-nav-target="screen-software-carteleria-3" aria-label="Pantalla 3 de 3" title="Pantalla 3: ¿Cómo funciona?"></button>
+            </div>
+
+            <button type="button" class="showcase-nav-pill-btn btn-highlight" data-nav-target="screen-software-carteleria-2" aria-label="Ir a pantalla 2">
+              <span>Siguiente: Contenidos (2/3)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           5.2 SUB-PANTALLA: CARTELERÍA DIGITAL - PANTALLA 2 DE 3 (Contenidos)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-carteleria-2" data-product="carteleria" data-step="2" aria-label="Cartelería Digital - Pantalla 2 de 3: Tipos de Contenido">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Título, Pestañas e Indicador Numérico "2 de 3" -->
+          <header class="showcase-header">
+            <div class="showcase-title-group">
+              <div class="showcase-badge-row">
+                <span class="showcase-badge">e-Flow Signage</span>
+                <span class="showcase-badge-sub">Módulo de Software</span>
+              </div>
+              <h1 class="showcase-title">Cartelería Digital</h1>
+            </div>
+
+            <!-- Navegación de Pestañas / Pasos Interactivos -->
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Cartelería Digital">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-carteleria-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-carteleria-2" aria-current="page">
+                <span class="step-badge">2</span>
+                <span class="step-label">Contenidos</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-carteleria-3">
+                <span class="step-badge">3</span>
+                <span class="step-label">¿Cómo funciona?</span>
+              </button>
+            </nav>
+
+            <!-- Indicador Numérico Destacado: 2 de 3 -->
+            <div class="showcase-counter-badge" title="Página 2 de 3">
+              <span class="counter-label">PANTALLA</span>
+              <span class="counter-value"><strong class="counter-current">2</strong> <span class="counter-divider">de</span> 3</span>
+            </div>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev" data-nav-target="screen-software-carteleria-1" aria-label="Anterior: Pantalla 1 de 3 (Beneficios)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-carteleria-3" role="button" tabindex="0" title="Tocar imagen para ir a pantalla 3">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/carteleria digital/Carteleria 2.png" alt="e-Flow Cartelería Digital - Tipos de Contenido" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 3</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next" data-nav-target="screen-software-carteleria-3" aria-label="Siguiente: Pantalla 3 de 3 (¿Cómo funciona?)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra Rápida de Acciones / Stepper Móvil / Kiosco -->
+          <div class="showcase-quick-nav">
+            <button type="button" class="showcase-nav-pill-btn" data-nav-target="screen-software-carteleria-1" aria-label="Volver a pantalla 1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Anterior: Beneficios (1/3)</span>
+            </button>
+
+            <div class="showcase-dots-indicator" aria-label="Indicador de página 2 de 3">
+              <button type="button" class="showcase-dot" data-nav-target="screen-software-carteleria-1" aria-label="Pantalla 1 de 3" title="Pantalla 1: Beneficios"></button>
+              <button type="button" class="showcase-dot active" data-nav-target="screen-software-carteleria-2" aria-label="Pantalla 2 de 3" title="Pantalla 2: Contenidos"></button>
+              <button type="button" class="showcase-dot" data-nav-target="screen-software-carteleria-3" aria-label="Pantalla 3 de 3" title="Pantalla 3: ¿Cómo funciona?"></button>
+            </div>
+
+            <button type="button" class="showcase-nav-pill-btn btn-highlight" data-nav-target="screen-software-carteleria-3" aria-label="Ir a pantalla 3">
+              <span>Siguiente: ¿Cómo funciona? (3/3)</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           5.3 SUB-PANTALLA: CARTELERÍA DIGITAL - PANTALLA 3 DE 3 (¿Cómo funciona?)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-carteleria-3" data-product="carteleria" data-step="3" aria-label="Cartelería Digital - Pantalla 3 de 3: ¿Cómo funciona?">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Título, Pestañas e Indicador Numérico "3 de 3" -->
+          <header class="showcase-header">
+            <div class="showcase-title-group">
+              <div class="showcase-badge-row">
+                <span class="showcase-badge">e-Flow Signage</span>
+                <span class="showcase-badge-sub">Módulo de Software</span>
+              </div>
+              <h1 class="showcase-title">Cartelería Digital</h1>
+            </div>
+
+            <!-- Navegación de Pestañas / Pasos Interactivos -->
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Cartelería Digital">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-carteleria-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-carteleria-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Contenidos</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-carteleria-3" aria-current="page">
+                <span class="step-badge">3</span>
+                <span class="step-label">¿Cómo funciona?</span>
+              </button>
+            </nav>
+
+            <!-- Indicador Numérico Destacado: 3 de 3 -->
+            <div class="showcase-counter-badge" title="Página 3 de 3">
+              <span class="counter-label">PANTALLA</span>
+              <span class="counter-value"><strong class="counter-current">3</strong> <span class="counter-divider">de</span> 3</span>
+            </div>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev" data-nav-target="screen-software-carteleria-2" aria-label="Anterior: Pantalla 2 de 3 (Contenidos)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software" role="button" tabindex="0" title="Tocar para finalizar y volver a Soluciones de Software">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/carteleria digital/Carteleria 4.png" alt="e-Flow Cartelería Digital - ¿Cómo funciona? Arquitectura" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Finalizar y volver a Software</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Finalizar / Volver a Software -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next showcase-arrow-finish" data-nav-target="screen-software" aria-label="Finalizar y volver a soluciones">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra Rápida de Acciones / Stepper Móvil / Kiosco -->
+          <div class="showcase-quick-nav">
+            <button type="button" class="showcase-nav-pill-btn" data-nav-target="screen-software-carteleria-2" aria-label="Volver a pantalla 2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Anterior: Contenidos (2/3)</span>
+            </button>
+
+            <div class="showcase-dots-indicator" aria-label="Indicador de página 3 de 3">
+              <button type="button" class="showcase-dot" data-nav-target="screen-software-carteleria-1" aria-label="Pantalla 1 de 3" title="Pantalla 1: Beneficios"></button>
+              <button type="button" class="showcase-dot" data-nav-target="screen-software-carteleria-2" aria-label="Pantalla 2 de 3" title="Pantalla 2: Contenidos"></button>
+              <button type="button" class="showcase-dot active" data-nav-target="screen-software-carteleria-3" aria-label="Pantalla 3 de 3" title="Pantalla 3: ¿Cómo funciona?"></button>
+            </div>
+
+            <button type="button" class="showcase-nav-pill-btn btn-finish" data-nav-target="screen-software" aria-label="Volver a Soluciones de Software">
+              <span>Finalizar / Volver a Software</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
           </button>
 
           <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
