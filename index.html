@@ -548,7 +548,9 @@
 
             <!-- Columna Izquierda: 5 Productos -->
             <div class="software-products-col software-col-left">
-              <article class="software-product-item" data-module="filas">
+              <article class="software-product-item software-product-clickable" data-module="filas"
+                data-nav-target="screen-software-filas-1" tabindex="0" role="button"
+                aria-label="Abrir Gestión de Filas">
                 <div class="software-item-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="10"></circle>
@@ -978,6 +980,481 @@
               <div class="showcase-frame-glow"></div>
               <img src="software/carteleria digital/Carteleria 4.png"
                 alt="e-Flow Cartelería Digital - ¿Cómo funciona? Arquitectura" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Finalizar y volver a Software</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Finalizar / Volver a Software -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next showcase-arrow-finish"
+              data-nav-target="screen-software" aria-label="Finalizar y volver a soluciones">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           6.1 SUB-PANTALLA: GESTIÓN DE FILAS - PANTALLA 1 DE 5 (Beneficios)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-filas-1" data-product="filas"
+        data-step="1" aria-label="Gestión de Filas - Pantalla 1 de 5: Beneficios Clave">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Gestión de Filas">
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-filas-1"
+                aria-current="page">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Emisión</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-3">
+                <span class="step-badge">3</span>
+                <span class="step-label">Anuncio</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-4">
+                <span class="step-badge">4</span>
+                <span class="step-label">Atención</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-5">
+                <span class="step-badge">5</span>
+                <span class="step-label">Módulos</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior (Deshabilitado en pantalla 1) -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev disabled" aria-label="Pantalla anterior"
+              disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-filas-2" role="button" tabindex="0"
+              title="Tocar imagen para ir a pantalla 2">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Gestion de Filas/Filas 1.png"
+                alt="e-Flow Gestión de Filas - Beneficios Clave" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 2</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next"
+              data-nav-target="screen-software-filas-2" aria-label="Siguiente: Pantalla 2 de 5 (Emisión)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           6.2 SUB-PANTALLA: GESTIÓN DE FILAS - PANTALLA 2 DE 5 (Emisión)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-filas-2" data-product="filas"
+        data-step="2" aria-label="Gestión de Filas - Pantalla 2 de 5: Emisión de Turnos">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Gestión de Filas">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-filas-2"
+                aria-current="page">
+                <span class="step-badge">2</span>
+                <span class="step-label">Emisión</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-3">
+                <span class="step-badge">3</span>
+                <span class="step-label">Anuncio</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-4">
+                <span class="step-badge">4</span>
+                <span class="step-label">Atención</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-5">
+                <span class="step-badge">5</span>
+                <span class="step-label">Módulos</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev"
+              data-nav-target="screen-software-filas-1" aria-label="Anterior: Pantalla 1 de 5 (Beneficios)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-filas-3" role="button" tabindex="0"
+              title="Tocar imagen para ir a pantalla 3">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Gestion de Filas/filas 2.png"
+                alt="e-Flow Gestión de Filas - Emisión de Turnos" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 3</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next"
+              data-nav-target="screen-software-filas-3" aria-label="Siguiente: Pantalla 3 de 5 (Anuncio)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           6.3 SUB-PANTALLA: GESTIÓN DE FILAS - PANTALLA 3 DE 5 (Anuncio)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-filas-3" data-product="filas"
+        data-step="3" aria-label="Gestión de Filas - Pantalla 3 de 5: Anuncio de Turnos">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Gestión de Filas">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Emisión</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-filas-3"
+                aria-current="page">
+                <span class="step-badge">3</span>
+                <span class="step-label">Anuncio</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-4">
+                <span class="step-badge">4</span>
+                <span class="step-label">Atención</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-5">
+                <span class="step-badge">5</span>
+                <span class="step-label">Módulos</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev"
+              data-nav-target="screen-software-filas-2" aria-label="Anterior: Pantalla 2 de 5 (Emisión)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-filas-4" role="button" tabindex="0"
+              title="Tocar imagen para ir a pantalla 4">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Gestion de Filas/filas 3.png"
+                alt="e-Flow Gestión de Filas - Anuncio de Turnos" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 4</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next"
+              data-nav-target="screen-software-filas-4" aria-label="Siguiente: Pantalla 4 de 5 (Atención)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           6.4 SUB-PANTALLA: GESTIÓN DE FILAS - PANTALLA 4 DE 5 (Atención)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-filas-4" data-product="filas"
+        data-step="4" aria-label="Gestión de Filas - Pantalla 4 de 5: Atención de Turnos">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Gestión de Filas">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Emisión</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-3">
+                <span class="step-badge">3</span>
+                <span class="step-label">Anuncio</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-filas-4"
+                aria-current="page">
+                <span class="step-badge">4</span>
+                <span class="step-label">Atención</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-5">
+                <span class="step-badge">5</span>
+                <span class="step-label">Módulos</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev"
+              data-nav-target="screen-software-filas-3" aria-label="Anterior: Pantalla 3 de 5 (Anuncio)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-filas-5" role="button" tabindex="0"
+              title="Tocar imagen para ir a pantalla 5">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Gestion de Filas/filas 4.png"
+                alt="e-Flow Gestión de Filas - Atención de Turnos" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 5</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next"
+              data-nav-target="screen-software-filas-5" aria-label="Siguiente: Pantalla 5 de 5 (Módulos)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           6.5 SUB-PANTALLA: GESTIÓN DE FILAS - PANTALLA 5 DE 5 (Módulos)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-filas-5" data-product="filas"
+        data-step="5" aria-label="Gestión de Filas - Pantalla 5 de 5: Módulos Complementarios">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Gestión de Filas">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Beneficios</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Emisión</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-3">
+                <span class="step-badge">3</span>
+                <span class="step-label">Anuncio</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-filas-4">
+                <span class="step-badge">4</span>
+                <span class="step-label">Atención</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-filas-5"
+                aria-current="page">
+                <span class="step-badge">5</span>
+                <span class="step-label">Módulos</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev"
+              data-nav-target="screen-software-filas-4" aria-label="Anterior: Pantalla 4 de 5 (Atención)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software" role="button" tabindex="0"
+              title="Tocar para finalizar y volver a Soluciones de Software">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Gestion de Filas/filas 5.png"
+                alt="e-Flow Gestión de Filas - Módulos Complementarios" class="showcase-img" loading="eager">
               <div class="showcase-tap-hint">
                 <span>Finalizar y volver a Software</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
