@@ -4003,49 +4003,76 @@ body {
 @media (orientation: portrait) {
   .showcase-content-wrapper {
     /* Despejar las burbujas flotantes superiores de Sidesys y e-Flow */
-    padding-top: clamp(115px, 11.5vh, 155px) !important;
-    padding-left: clamp(10px, 2vw, 24px) !important;
-    padding-right: clamp(10px, 2vw, 24px) !important;
-    padding-bottom: 20px;
-    justify-content: flex-start;
-    gap: clamp(14px, 1.8vh, 24px);
+    padding-top: clamp(105px, 11vh, 145px) !important;
+    padding-left: clamp(12px, 2vw, 24px) !important;
+    padding-right: clamp(12px, 2vw, 24px) !important;
+    padding-bottom: clamp(12px, 1.8vh, 22px);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 1.6vh, 20px);
+    flex: 1;
+    min-height: 0;
   }
 
   .showcase-header {
     width: 100%;
     justify-content: center;
-    padding: 0 0 6px;
+    padding: 0;
+    margin: 0;
   }
 
   .showcase-steps-nav {
     width: auto;
     max-width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
+  /* Contenedor central: Cuadrícula con imagen arriba y flechas anterior/siguiente abajo */
   .showcase-viewer-container {
-    flex: 1;
-    width: 100%;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "frame frame"
+      "prev  next";
     align-items: center;
     justify-content: center;
-    gap: clamp(8px, 1.8vw, 20px);
-    padding: 4px 0;
-  }
-
-  /* En vertical, flechas laterales circulares siempre visibles */
-  .showcase-arrow-btn {
-    display: flex;
-    width: clamp(48px, 5.5vh, 62px);
-    height: clamp(48px, 5.5vh, 62px);
-  }
-
-  .showcase-image-frame {
-    flex: 1;
+    justify-items: center;
+    gap: clamp(16px, 2.2vh, 26px) clamp(24px, 5vw, 60px);
     width: 100%;
-    max-width: clamp(750px, 88vw, 960px);
+    max-width: clamp(880px, 95vw, 1040px);
+    margin: 0 auto;
+    padding: 0;
+    flex: initial;
+    min-height: 0;
+  }
+
+  /* Marco de visualización: Aprovecha el espacio lateral liberado y se agranda */
+  .showcase-image-frame {
+    grid-area: frame;
+    width: 100%;
+    max-width: 100%;
     aspect-ratio: 1.5;
     height: auto;
-    max-height: clamp(450px, 62vh, 760px);
+    max-height: clamp(540px, 52vh, 760px);
+  }
+
+  /* Botones / Flechas de navegación ubicados abajo centrados */
+  .showcase-arrow-btn {
+    display: flex;
+    width: clamp(56px, 6.2vh, 70px);
+    height: clamp(56px, 6.2vh, 70px);
+  }
+
+  .showcase-arrow-prev {
+    grid-area: prev;
+    justify-self: end;
+  }
+
+  .showcase-arrow-next {
+    grid-area: next;
+    justify-self: start;
   }
 }
