@@ -1,0 +1,12 @@
+MODELO: SL
+
+ESPECIFICACIONES:
+
+- Cámara
+- Altavoces
+- Pantalla de 21"
+- Escáner 1D / 2D
+- Lector biométrico
+- Lector de tarjetas
+- Impresora térmica de 80 mm
+

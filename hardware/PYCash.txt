@@ -1,0 +1,10 @@
+MODELO: DKDF
+
+ESPECIFICACIONES:
+
+- Pantalla táctil de 21,5"
+- Cámara y Micrófono
+- Acepta Billetes
+- Scanner 2D
+- Impresora Térmica 80 mm
+

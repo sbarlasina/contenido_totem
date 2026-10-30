@@ -1,0 +1,7 @@
+MODELO: DKDF
+
+ESPECIFICACIONES:
+
+- Pantalla táctil de 11,6"
+- Impresora Térmica 80 mm
+- Sistema Operativo Windows

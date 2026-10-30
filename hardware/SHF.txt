@@ -1,0 +1,9 @@
+MODELO: SHF
+
+ESPECIFICACIONES:
+
+- Altavoces
+- Pantalla de 27" / 32"
+- Impresora térmica de 80 mm
+- Escáner 1D / 2D
+- Ranura para lector de tarjetas

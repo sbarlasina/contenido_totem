@@ -1,0 +1,9 @@
+MODELO: DKDF
+
+ESPECIFICACIONES:
+
+- Doble pantalla de 21"
+- Escáner Código QR
+- Biometría Dactilar
+- Escáner de Documentos
+- Impresora Térmica

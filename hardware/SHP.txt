@@ -1,0 +1,8 @@
+MODELO: SHP
+
+ESPECIFICACIONES:
+
+- Parlantes
+- Pantalla de 15,6" / 21"
+- Lector 1D / 2D
+- Impresora térmica de 80 mm

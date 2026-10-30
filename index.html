@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Tótem Interactivo Sidesys IT Solutions y e-Flow Suite.">
+  <title>Sidesys IT Solutions & e-Flow Suite | Tótem Interactivo</title>
+
+  <!-- Tipografía Google Fonts moderna con fallback local -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos del Tótem -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20261030l">
+</head>
+
+<body>
+  <div id="totem-app">
+
+    <!-- ======================================================================
+         FONDO TECNOLÓGICO ANIMADO GLOBAL - ACTIVO EN TODO EL SISTEMA
+         ====================================================================== -->
+    <div class="totem-global-background" id="totem-global-background">
+      <canvas id="attract-canvas" class="global-canvas-bg"></canvas>
+      <div class="global-canvas-overlay"></div>
+    </div>
+
+    <!-- ======================================================================
+         LOGOTIPOS FLOTANTES ARRASTRABLES (BURBUJAS) - SIEMPRE VISIBLES EN TODO EL SISTEMA
+         ====================================================================== -->
+    <div class="floating-logo-card floating-card-left" id="floating-logo-sidesys" title="Arrastrar para mover">
+      <div class="floating-drag-grip" aria-hidden="true">
+        <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
+          <circle cx="2" cy="2" r="1.5"></circle>
+          <circle cx="8" cy="2" r="1.5"></circle>
+          <circle cx="2" cy="7" r="1.5"></circle>
+          <circle cx="8" cy="7" r="1.5"></circle>
+          <circle cx="2" cy="12" r="1.5"></circle>
+          <circle cx="8" cy="12" r="1.5"></circle>
+        </svg>
+      </div>
+      <div class="floating-logo-wrapper">
+        <img src="assets/img/logo-sidesys.png" alt="Sidesys IT Solutions"
+          class="floating-logo-img floating-logo-sidesys-img" draggable="false">
+      </div>
+    </div>
+
+    <div class="floating-logo-card floating-card-right" id="floating-logo-eflow" title="Arrastrar para mover">
+      <div class="floating-drag-grip" aria-hidden="true">
+        <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
+          <circle cx="2" cy="2" r="1.5"></circle>
+          <circle cx="8" cy="2" r="1.5"></circle>
+          <circle cx="2" cy="7" r="1.5"></circle>
+          <circle cx="8" cy="7" r="1.5"></circle>
+          <circle cx="2" cy="12" r="1.5"></circle>
+          <circle cx="8" cy="12" r="1.5"></circle>
+        </svg>
+      </div>
+      <div class="floating-logo-wrapper">
+        <img src="assets/img/logo-eflow.png" alt="e-Flow Suite" class="floating-logo-img floating-logo-eflow-img"
+          draggable="false">
+      </div>
+    </div>
+
+    <!-- Cabecera oculta (mantenida con display:none para compatibilidad de referencias) -->
+    <header class="totem-header" id="persistent-header" style="display: none;">
+      <div class="header-left" id="logo-sidesys-btn">
+        <img src="assets/img/logo-sidesys.png" alt="Sidesys" class="header-logo" id="header-logo-sidesys">
+      </div>
+      <div class="header-right" id="logo-eflow-btn">
+        <img src="assets/img/logo-eflow.png" alt="e-Flow" class="header-logo" id="header-logo-eflow">
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         ÁREA PRINCIPAL DE PANTALLAS (Main Screens Area)
+         ====================================================================== -->
+    <main class="totem-main">
+
+      <!-- ====================================================================
+           1. PANTALLA DE INICIO / ESPERA (Screensaver / Attract Screen)
+           ==================================================================== -->
+      <section class="screen active" id="screen-attract" aria-label="Pantalla de inicio y espera">
+
+        <!-- Contenedor de reproducción de medios (Videos e Imágenes secuenciales) -->
+        <div class="attract-media-container" id="attract-media-container">
+          <!-- Reproductor de Video Secuencial -->
+          <video id="attract-video" class="attract-media" muted playsinline preload="auto"></video>
+
+          <!-- Visualizador de Imágenes Secuenciales -->
+          <img id="attract-image" class="attract-media" alt="Contenido Multimedia Tótem" />
+
+          <!-- Overlay sutil con gradiente para garantizar contraste -->
+          <div class="attract-overlay"></div>
+        </div>
+
+        <!-- Banner de llamada a la acción interactivo y trasladable -->
+        <div class="attract-touch-banner" id="attract-touch-banner" title="Arrastrar para mover o pulsar para comenzar">
+          <div class="touch-prompt-card" id="touch-prompt-card">
+            <div class="touch-icon-beacon">
+              <span class="beacon-wave"></span>
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.5 1.5c-.83 0-1.5.67-1.5 1.5v8.5l-1.42-.98a1.9 1.9 0 0 0-2.65.48 1.9 1.9 0 0 0 .42 2.65l4.8 3.7c1.1.85 2.45 1.35 3.85 1.35h1.5a5.8 5.8 0 0 0 5.8-5.8v-3.9a1.5 1.5 0 0 0-3 0v.5a1.5 1.5 0 0 0-2.5-.26V8.5a1.5 1.5 0 0 0-3 0v.5a1.5 1.5 0 0 0-2.5-.26V3c0-.83-.67-1.5-1.5-1.5z" />
+              </svg>
+            </div>
+            <div class="touch-prompt-text">
+              <div class="touch-prompt-title">Pulse en la pantalla para comenzar</div>
+              <div class="touch-prompt-subtitle">Descubra nuestras soluciones en gestión y atención inteligente</div>
+            </div>
+            <div class="floating-drag-grip" style="margin-left: 6px; opacity: 0.5;" aria-hidden="true">
+              <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
+                <circle cx="2" cy="2" r="1.5"></circle>
+                <circle cx="8" cy="2" r="1.5"></circle>
+                <circle cx="2" cy="7" r="1.5"></circle>
+                <circle cx="8" cy="7" r="1.5"></circle>
+                <circle cx="2" cy="12" r="1.5"></circle>
+                <circle cx="8" cy="12" r="1.5"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. PANTALLA: NUESTROS PRODUCTOS
+           ==================================================================== -->
+      <section class="screen" id="screen-categories" aria-label="Nuestros Productos">
+        <div class="content-wrapper categories-content-wrapper">
+
+          <!-- Encabezado de la Sección: Elegante, tipografía blanca y tecnológica -->
+          <div class="section-hero categories-hero">
+            <h1 class="categories-main-title">Nuestros Productos</h1>
+          </div>
+
+          <!-- Cuadrícula de Opciones: Hardware y Software (Solo Imágenes, sin texto) -->
+          <div class="categories-visual-grid">
+
+            <!-- Opción 1: HARDWARE (Solo Imagen) -->
+            <article class="category-visual-card card-hardware" id="card-hardware" tabindex="0" role="button"
+              data-nav-target="screen-hardware" aria-label="Equipos Hardware">
+              <div class="card-visual-shine"></div>
+              <img src="assets/img/tarjeta_hardware.jpg" alt="Equipos Hardware Sidesys" class="category-card-img"
+                loading="eager">
+            </article>
+
+            <!-- Opción 2: SOFTWARE (Solo Imagen) -->
+            <article class="category-visual-card card-software" id="card-software" tabindex="0" role="button"
+              data-nav-target="screen-software" aria-label="Soluciones Software e-Flow">
+              <div class="card-visual-shine"></div>
+              <img src="assets/img/tarjeta software.jpg" alt="Soluciones Software e-Flow" class="category-card-img"
+                loading="eager">
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-attract">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Pantalla de Espera</span>
+          </button>
+
+          <!-- Temporizador Circular de Inactividad -->
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress" id="inactivity-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown" id="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           3. SUB-PANTALLA: CATÁLOGO DE HARDWARE (Provisorio de Equipos)
+           ==================================================================== -->
+      <section class="screen" id="screen-hardware" aria-label="Catálogo de Equipos de Hardware">
+        <div class="content-wrapper hardware-catalog-content-wrapper">
+
+          <!-- Encabezado de la Sección: Similar a Nuestros Productos, un poco más pequeño -->
+          <div class="section-hero hardware-catalog-hero">
+            <h1 class="hardware-catalog-title">Equipos de Hardware</h1>
+          </div>
+
+          <!-- Cuadrícula de Tarjetas de Hardware (detectadas automáticamente si tienen .txt, imagen y _tarjeta) -->
+          <div class="hardware-visual-grid" data-count="4">
+
+            <!-- Tarjeta 1: DKDS -->
+            <article class="hardware-visual-card card-dkds" id="card-product-dkds" tabindex="0" role="button"
+              data-nav-target="screen-hardware-dkds" data-product-target="screen-hardware-dkds"
+              aria-label="Equipo Sidesys DKDS">
+              <div class="card-visual-shine"></div>
+              <img src="hardware/DKDS_tarjeta.jpg" alt="Tarjeta DKDS" class="hardware-card-img" loading="eager">
+            </article>
+
+            <!-- Tarjeta 2: SHF -->
+            <article class="hardware-visual-card card-shf" id="card-product-shf" tabindex="0" role="button"
+              data-nav-target="screen-hardware-shf" data-product-target="screen-hardware-shf"
+              aria-label="Equipo Sidesys SHF">
+              <div class="card-visual-shine"></div>
+              <img src="hardware/SHF_tarjeta.jpg" alt="Tarjeta SHF" class="hardware-card-img" loading="eager">
+            </article>
+
+            <!-- Tarjeta 3: SHP -->
+            <article class="hardware-visual-card card-shp" id="card-product-shp" tabindex="0" role="button"
+              data-nav-target="screen-hardware-shp" data-product-target="screen-hardware-shp"
+              aria-label="Equipo Sidesys SHP">
+              <div class="card-visual-shine"></div>
+              <img src="hardware/SHP_tarjeta.jpg" alt="Tarjeta SHP" class="hardware-card-img" loading="eager">
+            </article>
+
+            <!-- Tarjeta 4: SL -->
+            <article class="hardware-visual-card card-sl" id="card-product-sl" tabindex="0" role="button"
+              data-nav-target="screen-hardware-sl" data-product-target="screen-hardware-sl"
+              aria-label="Equipo Sidesys SL">
+              <div class="card-visual-shine"></div>
+              <img src="hardware/SL_tarjeta.jpg" alt="Tarjeta SL" class="hardware-card-img" loading="eager">
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Nuestros Productos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           3.0 SUB-PANTALLA: DETALLE DE EQUIPO DKDS
+           ==================================================================== -->
+      <section class="screen screen-hardware-detail" id="screen-hardware-dkds" data-hw-model="DKDS"
+        aria-label="Detalle de Equipo DKDS">
+        <div class="content-wrapper hw-detail-content-wrapper">
+          <div class="hw-detail-stage">
+
+            <!-- 1. Tarjeta del Equipo (DKDS_tarjeta.jpg) -->
+            <div class="hw-detail-card-col">
+              <div class="hw-detail-card-frame">
+                <div class="card-visual-shine"></div>
+                <img src="hardware/DKDS_tarjeta.jpg" alt="Tarjeta Modelo DKDS" class="hw-detail-card-img"
+                  loading="eager">
+              </div>
+            </div>
+
+            <!-- 2. Imagen del Equipo (DKDS.png) -->
+            <div class="hw-detail-device-col">
+              <div class="hw-detail-device-stage">
+                <div class="hw-detail-device-glow"></div>
+                <img src="hardware/DKDS.png" alt="Equipo Sidesys DKDS" class="hw-detail-device-img" loading="eager">
+                <div class="hw-detail-device-pedestal"></div>
+              </div>
+            </div>
+
+            <!-- 3. Especificaciones del archivo DKDS.txt -->
+            <div class="hw-detail-specs-col">
+              <div class="hw-detail-specs-box">
+                <h2 class="hw-detail-specs-title">Especificaciones</h2>
+                <ul class="hw-detail-specs-list" id="specs-list-DKDS" data-specs-src="hardware/DKDS.txt">
+                  <li class="hw-detail-spec-item">Doble pantalla de 21"</li>
+                  <li class="hw-detail-spec-item">Escáner Código QR</li>
+                  <li class="hw-detail-spec-item">Biometría Dactilar</li>
+                  <li class="hw-detail-spec-item">Escáner de Documentos</li>
+                  <li class="hw-detail-spec-item">Impresora Térmica</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-hardware">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Equipos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           3.1 SUB-PANTALLA: DETALLE DE EQUIPO SHP
+           ==================================================================== -->
+      <section class="screen screen-hardware-detail" id="screen-hardware-shp" data-hw-model="SHP"
+        aria-label="Detalle de Equipo SHP">
+        <div class="content-wrapper hw-detail-content-wrapper">
+          <div class="hw-detail-stage">
+
+            <!-- 1. Tarjeta del Equipo (SHP_tarjeta.jpg) -->
+            <div class="hw-detail-card-col">
+              <div class="hw-detail-card-frame">
+                <div class="card-visual-shine"></div>
+                <img src="hardware/SHP_tarjeta.jpg" alt="Tarjeta Modelo SHP" class="hw-detail-card-img" loading="eager">
+              </div>
+            </div>
+
+            <!-- 2. Imagen del Equipo (SHP.png) -->
+            <div class="hw-detail-device-col">
+              <div class="hw-detail-device-stage">
+                <div class="hw-detail-device-glow"></div>
+                <img src="hardware/SHP.png" alt="Equipo Sidesys SHP" class="hw-detail-device-img" loading="eager">
+                <div class="hw-detail-device-pedestal"></div>
+              </div>
+            </div>
+
+            <!-- 3. Especificaciones del archivo SHP.txt (Solo mencionadas, en blanco, sin links ni flechas) -->
+            <div class="hw-detail-specs-col">
+              <div class="hw-detail-specs-box">
+                <h2 class="hw-detail-specs-title">Especificaciones</h2>
+                <ul class="hw-detail-specs-list" id="specs-list-SHP" data-specs-src="hardware/SHP.txt">
+                  <li class="hw-detail-spec-item">Parlantes</li>
+                  <li class="hw-detail-spec-item">Pantalla de 15,6" / 21"</li>
+                  <li class="hw-detail-spec-item">Lector 1D / 2D</li>
+                  <li class="hw-detail-spec-item">Impresora térmica de 80 mm</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-hardware">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Equipos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           3.2 SUB-PANTALLA: DETALLE DE EQUIPO SHF
+           ==================================================================== -->
+      <section class="screen screen-hardware-detail" id="screen-hardware-shf" data-hw-model="SHF"
+        aria-label="Detalle de Equipo SHF">
+        <div class="content-wrapper hw-detail-content-wrapper">
+          <div class="hw-detail-stage">
+
+            <!-- 1. Tarjeta del Equipo (SHF_tarjeta.jpg) -->
+            <div class="hw-detail-card-col">
+              <div class="hw-detail-card-frame">
+                <div class="card-visual-shine"></div>
+                <img src="hardware/SHF_tarjeta.jpg" alt="Tarjeta Modelo SHF" class="hw-detail-card-img" loading="eager">
+              </div>
+            </div>
+
+            <!-- 2. Imagen del Equipo (SHF.png) -->
+            <div class="hw-detail-device-col">
+              <div class="hw-detail-device-stage">
+                <div class="hw-detail-device-glow"></div>
+                <img src="hardware/SHF.png" alt="Equipo Sidesys SHF" class="hw-detail-device-img" loading="eager">
+                <div class="hw-detail-device-pedestal"></div>
+              </div>
+            </div>
+
+            <!-- 3. Especificaciones del archivo SHF.txt (Solo mencionadas, en blanco, sin links ni flechas) -->
+            <div class="hw-detail-specs-col">
+              <div class="hw-detail-specs-box">
+                <h2 class="hw-detail-specs-title">Especificaciones</h2>
+                <ul class="hw-detail-specs-list" id="specs-list-SHF" data-specs-src="hardware/SHF.txt">
+                  <li class="hw-detail-spec-item">Altavoces</li>
+                  <li class="hw-detail-spec-item">Pantalla de 27" / 32"</li>
+                  <li class="hw-detail-spec-item">Impresora térmica de 80 mm</li>
+                  <li class="hw-detail-spec-item">Escáner 1D / 2D</li>
+                  <li class="hw-detail-spec-item">Ranura para lector de tarjetas</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-hardware">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Equipos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           3.3 SUB-PANTALLA: DETALLE DE EQUIPO SL
+           ==================================================================== -->
+      <section class="screen screen-hardware-detail" id="screen-hardware-sl" data-hw-model="SL"
+        aria-label="Detalle de Equipo SL">
+        <div class="content-wrapper hw-detail-content-wrapper">
+          <div class="hw-detail-stage">
+
+            <!-- 1. Tarjeta del Equipo (SL_tarjeta.jpg) -->
+            <div class="hw-detail-card-col">
+              <div class="hw-detail-card-frame">
+                <div class="card-visual-shine"></div>
+                <img src="hardware/SL_tarjeta.jpg" alt="Tarjeta Modelo SL" class="hw-detail-card-img" loading="eager">
+              </div>
+            </div>
+
+            <!-- 2. Imagen del Equipo (SL.png) -->
+            <div class="hw-detail-device-col">
+              <div class="hw-detail-device-stage">
+                <div class="hw-detail-device-glow"></div>
+                <img src="hardware/SL.png" alt="Equipo Sidesys SL" class="hw-detail-device-img" loading="eager">
+                <div class="hw-detail-device-pedestal"></div>
+              </div>
+            </div>
+
+            <!-- 3. Especificaciones del archivo SL.txt (Solo mencionadas, en blanco, sin links ni flechas) -->
+            <div class="hw-detail-specs-col">
+              <div class="hw-detail-specs-box">
+                <h2 class="hw-detail-specs-title">Especificaciones</h2>
+                <ul class="hw-detail-specs-list" id="specs-list-SL" data-specs-src="hardware/SL.txt">
+                  <li class="hw-detail-spec-item">Cámara</li>
+                  <li class="hw-detail-spec-item">Altavoces</li>
+                  <li class="hw-detail-spec-item">Pantalla de 21"</li>
+                  <li class="hw-detail-spec-item">Escáner 1D / 2D</li>
+                  <li class="hw-detail-spec-item">Lector biométrico</li>
+                  <li class="hw-detail-spec-item">Lector de tarjetas</li>
+                  <li class="hw-detail-spec-item">Impresora térmica de 80 mm</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-hardware">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Equipos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           4. SUB-PANTALLA: SOFTWARE (Ecosistema e-Flow Suite)
+           ==================================================================== -->
+      <section class="screen" id="screen-software" aria-label="Ecosistema e-Flow Suite Software">
+        <div class="content-wrapper software-ecosystem-wrapper">
+
+          <!-- Encabezado de la Sección -->
+          <div class="section-hero software-hero">
+            <h1 class="software-main-title">Soluciones de Software</h1>
+            <p class="software-main-subtitle">Ecosistema integral e-Flow Suite para la gestión omnicanal y optimización operativa</p>
+          </div>
+
+          <!-- Escenario Central del Ecosistema e-Flow: Círculo y Productos alrededor -->
+          <div class="software-ecosystem-stage">
+
+            <!-- Columna Izquierda: 5 Productos -->
+            <div class="software-products-col software-col-left">
+              <article class="software-product-item" data-module="filas">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Gestión de Filas</h3>
+                  <p class="software-item-desc">Sistema de gestión de flujo de personas que permite optimizar el proceso de atención.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="carteleria">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                    <polygon points="10 8 16 10 10 12"></polygon>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Cartelería Digital</h3>
+                  <p class="software-item-desc">Herramienta profesional de gestión de contenidos para informar o entretener.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="hardware">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="2" width="12" height="16" rx="2"></rect>
+                    <line x1="10" y1="22" x2="14" y2="22"></line>
+                    <line x1="12" y1="18" x2="12" y2="22"></line>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Hardware</h3>
+                  <p class="software-item-desc">Amplia gama de terminales para todo tipo de procesos.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="citas">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Citas o Agendas</h3>
+                  <p class="software-item-desc">Agendas programadas, presenciales o virtuales, evitando esperas innecesarias.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="encuestas">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Encuestas</h3>
+                  <p class="software-item-desc">Convierta la percepción de sus clientes en oportunidades, refuerce su NPS.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Centro: Rueda Central e-Flow Suite con halo interactivo -->
+            <div class="software-center-hub">
+              <div class="software-wheel-halo"></div>
+              <div class="software-wheel-frame">
+                <img src="assets/img/eflow-suite-circle.png" alt="Rueda Ecosistema e-Flow Suite" class="software-wheel-img" loading="eager">
+              </div>
+            </div>
+
+            <!-- Columna Derecha: 5 Productos -->
+            <div class="software-products-col software-col-right">
+              <article class="software-product-item" data-module="smartops">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="6" width="16" height="14" rx="2"></rect>
+                    <circle cx="9" cy="12" r="1.5"></circle>
+                    <circle cx="15" cy="12" r="1.5"></circle>
+                    <path d="M9 16h6"></path>
+                    <line x1="12" y1="2" x2="12" y2="6"></line>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">SmartOps (Agentes IA)</h3>
+                  <p class="software-item-desc">Automatización de procesos de manera inteligente, expandiendo su negocio.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="analitica">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 20V10"></path>
+                    <path d="M12 20V4"></path>
+                    <path d="M6 20v-6"></path>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Analítica (BI / IA)</h3>
+                  <p class="software-item-desc">Converse con sus datos y genere informes a medida con herramientas de IA y BI.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="videoatenciones">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Video Atenciones</h3>
+                  <p class="software-item-desc">Contactos en forma remota con la calidad de una atención presencial y registro de información.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="autogestion">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Autogestión</h3>
+                  <p class="software-item-desc">Sistema de gestión autónoma que permite integrar múltiples aplicaciones web.</p>
+                </div>
+              </article>
+
+              <article class="software-product-item" data-module="monitoreo">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v3M12 20v3M20 12h3M1 12h3"></path>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Monitoreo de Terminales</h3>
+                  <p class="software-item-desc">Supervisión en tiempo real del estado de los componentes de tu organización.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Fila Inferior: Gestor de Pagos (Centrado) -->
+            <div class="software-product-bottom-wrap">
+              <article class="software-product-item software-item-bottom" data-module="pagos">
+                <div class="software-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="software-item-body">
+                  <h3 class="software-item-title">Gestor de Pagos</h3>
+                  <p class="software-item-desc">Automatización de cobros y transacciones de manera inteligente, expandiendo su negocio.</p>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Nuestros Productos</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+
+
+    </main>
+
+    <!-- ======================================================================
+         MODAL DE CONTACTO / ASESORAMIENTO COMERCIAL (Sidesys Sales Modal)
+         ====================================================================== -->
+    <div class="modal-backdrop" id="modal-shp-contact" role="dialog" aria-modal="true"
+      aria-labelledby="modal-contact-title">
+      <div class="modal-dialog modal-sales-dialog">
+        <div class="modal-header">
+          <div class="modal-header-brand">
+            <img src="assets/img/logo-sidesys.png" alt="Sidesys" class="modal-sidesys-logo">
+          </div>
+          <button type="button" class="modal-close-btn" id="modal-contact-close" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <div class="modal-sales-body">
+          <div class="modal-sales-hero">
+            <span class="modal-sales-badge">Asesoramiento Comercial & Técnico</span>
+            <h2 id="modal-contact-title" class="modal-sales-title">Tótem Sidesys Modelo SHP</h2>
+            <p class="modal-sales-desc">Comuníquese con nuestros especialistas para recibir fichas técnicas completas,
+              cotizaciones por volumen y demostraciones integradas con e-Flow Suite.</p>
+          </div>
+
+          <div class="sales-channels-grid">
+            <div class="sales-channel-card">
+              <div class="channel-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">Correo Comercial</span>
+                <span class="channel-value">contacto@sidesys.com</span>
+                <span class="channel-hint">Respuesta en menos de 24 hs</span>
+              </div>
+            </div>
+
+            <div class="sales-channel-card">
+              <div class="channel-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">Línea Telefónica Directa</span>
+                <span class="channel-value">+54 (11) 5252-7000</span>
+                <span class="channel-hint">Lunes a Viernes de 9 a 18 hs</span>
+              </div>
+            </div>
+
+            <div class="sales-channel-card">
+              <div class="channel-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                  </path>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <span class="channel-label">Portal Web Sidesys</span>
+                <span class="channel-value">www.sidesys.com</span>
+                <span class="channel-hint">Catálogo online y casos de éxito</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-primary btn-modal-dismiss" id="btn-sales-dismiss">Entendido / Continuar
+            Explorando</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL DE CONFIGURACIÓN Y CALIBRACIÓN TÉCNICA (Admin Kiosk Modal)
+         Acceso: Mantener presionado el logotipo de Sidesys o tocar el badge
+         ====================================================================== -->
+    <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-admin-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="modal-admin-title">Ajustes Técnicos del Tótem</h2>
+          <button type="button" class="modal-close-btn" id="admin-modal-close" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <div class="modal-form-group">
+          <label for="input-timeout">Tiempo de Inactividad (segundos):</label>
+          <input type="number" id="input-timeout" min="10" max="300" step="5" value="45">
+          <small style="color: var(--text-secondary);">Tiempo sin interacción antes de regresar a la pantalla de
+            espera.</small>
+        </div>
+
+        <div class="modal-form-group">
+          <label for="select-orientation-force">Simulación / Forzado de Orientación:</label>
+          <select id="select-orientation-force">
+            <option value="auto">Automático (según resolución de pantalla)</option>
+            <option value="horizontal">Forzar Horizontal (videos/Horizontal/)</option>
+            <option value="vertical">Forzar Vertical (videos/Vertical/)</option>
+          </select>
+          <small style="color: var(--text-secondary);">Útil para pruebas en navegadores de desarrollo.</small>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="admin-cancel-btn">Cancelar</button>
+          <button type="button" class="btn-primary" id="admin-save-btn">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts del Sistema -->
+  <script src="videos/manifest.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+MODELO: SCA4
+
+ESPECIFICACIONES:
+
+- Pantalla Táctil de 21,5"
+- Impresora Térmica A4
+- Scanner
+- Cámara
+- Escáner de Documentos

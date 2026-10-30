@@ -1,0 +1,8 @@
+MODELO: SDTab
+
+ESPECIFICACIONES:
+
+- Pantalla táctil de 15,6"
+- Android
+- Pie
+- Ideal para encuestas

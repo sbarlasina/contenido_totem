@@ -1,0 +1,7 @@
+MODELO: SDS
+
+ESPECIFICACIONES:
+
+- Pantalla de 43" a 85"
+- Opción Táctil o Estándar
+- Ideal Publicidad o Información
