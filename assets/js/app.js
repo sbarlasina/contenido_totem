@@ -294,13 +294,13 @@ class TotemKioskApp {
       const activeShowcase = document.querySelector('.screen-software-showcase.active');
       if (activeShowcase) {
         if (e.key === 'ArrowRight') {
-          const nextBtn = activeShowcase.querySelector('.showcase-arrow-next:not(.disabled), .btn-highlight, .btn-finish');
+          const nextBtn = activeShowcase.querySelector('.showcase-arrow-next:not(.disabled)');
           if (nextBtn) {
             const target = nextBtn.getAttribute('data-nav-target');
             if (target) this.navigateTo(target);
           }
         } else if (e.key === 'ArrowLeft') {
-          const prevBtn = activeShowcase.querySelector('.showcase-arrow-prev:not(.disabled), .showcase-quick-nav .showcase-nav-pill-btn:not(.disabled):not(.btn-highlight):not(.btn-finish)');
+          const prevBtn = activeShowcase.querySelector('.showcase-arrow-prev:not(.disabled)');
           if (prevBtn) {
             const target = prevBtn.getAttribute('data-nav-target');
             if (target) this.navigateTo(target);
@@ -360,14 +360,14 @@ class TotemKioskApp {
       if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3 && deltaTime < 550) {
         if (deltaX < 0) {
           // Deslizar izquierda -> Avanzar a la siguiente pantalla
-          const nextBtn = showcase.querySelector('.showcase-arrow-next:not(.disabled), .showcase-quick-nav .btn-highlight, .showcase-quick-nav .btn-finish');
+          const nextBtn = showcase.querySelector('.showcase-arrow-next:not(.disabled)');
           if (nextBtn) {
             const target = nextBtn.getAttribute('data-nav-target');
             if (target) this.navigateTo(target);
           }
         } else {
           // Deslizar derecha -> Retroceder a la pantalla anterior
-          const prevBtn = showcase.querySelector('.showcase-arrow-prev:not(.disabled), .showcase-quick-nav .showcase-nav-pill-btn:not(.disabled):not(.btn-highlight):not(.btn-finish)');
+          const prevBtn = showcase.querySelector('.showcase-arrow-prev:not(.disabled)');
           if (prevBtn) {
             const target = prevBtn.getAttribute('data-nav-target');
             if (target) this.navigateTo(target);
