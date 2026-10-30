@@ -3432,11 +3432,10 @@ body {
   font-weight: 400;
 }
 
-/* Escenario Central: Grilla con [Columna Izq | Círculo Central | Columna Der] + Fila inferior */
+/* Escenario Central: Grilla con [Columna Izq | Círculo Central | Columna Der] */
 .software-ecosystem-stage {
   display: grid;
   grid-template-columns: minmax(280px, 1.15fr) auto minmax(280px, 1.15fr);
-  grid-template-rows: 1fr auto;
   align-items: center;
   justify-content: center;
   gap: clamp(16px, 2.2vw, 36px);
@@ -3458,14 +3457,6 @@ body {
 
 .software-col-right {
   align-items: flex-start;
-}
-
-/* Fila inferior para Gestor de Pagos */
-.software-product-bottom-wrap {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(6px, 1vh, 14px);
 }
 
 /* Tarjeta / Item de cada producto de software */
@@ -3494,12 +3485,6 @@ body {
 .software-col-right .software-product-item {
   flex-direction: row;
   text-align: left;
-}
-
-.software-item-bottom {
-  max-width: 520px;
-  text-align: center;
-  justify-content: center;
 }
 
 .software-product-item:hover {
@@ -3628,16 +3613,14 @@ body {
   }
 
   .software-col-left,
-  .software-col-right,
-  .software-product-bottom-wrap {
+  .software-col-right {
     order: 2;
     width: 100%;
     align-items: center;
   }
 
   .software-col-left .software-product-item,
-  .software-col-right .software-product-item,
-  .software-item-bottom {
+  .software-col-right .software-product-item {
     flex-direction: row;
     text-align: left;
     max-width: 640px;
