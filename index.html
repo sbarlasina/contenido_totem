@@ -14,7 +14,7 @@
     rel="stylesheet">
 
   <!-- Estilos del Tótem -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261030u">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261102a">
 </head>
 
 <body>
@@ -690,7 +690,7 @@
                 </div>
               </article>
 
-              <article class="software-product-item" data-module="autogestion">
+              <article class="software-product-item software-product-clickable" data-module="autogestion" data-nav-target="screen-software-autogestion-1" tabindex="0" role="button" aria-label="Abrir Autogestión">
                 <div class="software-item-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7"></rect>
@@ -3048,6 +3048,173 @@
               <div class="showcase-frame-glow"></div>
               <img src="software/video atencion/video atencion 2.png"
                 alt="e-Flow Video Atenciones - Funcionalidades y WebRTC" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Finalizar y volver a Software</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Finalizar / Volver a Software -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next showcase-arrow-finish"
+              data-nav-target="screen-software" aria-label="Finalizar y volver a soluciones">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+
+      <!-- ====================================================================
+           13.1 SUB-PANTALLA: AUTOGESTIÓN - PANTALLA 1 DE 2 (Plataforma)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-autogestion-1" data-product="autogestion"
+        data-step="1" aria-label="Autogestión - Pantalla 1 de 2: Plataforma e Integración Web">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Autogestión">
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-autogestion-1"
+                aria-current="page">
+                <span class="step-badge">1</span>
+                <span class="step-label">Plataforma</span>
+              </button>
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-autogestion-2">
+                <span class="step-badge">2</span>
+                <span class="step-label">Configuración</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior (Deshabilitado en primer slide) -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev disabled" disabled
+              aria-label="No hay pantalla anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software-autogestion-2" role="button" tabindex="0"
+              title="Tocar imagen para ir a pantalla 2">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Autogestion/Autogestion 1.png"
+                alt="e-Flow Autogestión - Plataforma e Integración Web" class="showcase-img" loading="eager">
+              <div class="showcase-tap-hint">
+                <span>Tocar para avanzar a pantalla 2</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botón Lateral Siguiente -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-next"
+              data-nav-target="screen-software-autogestion-2" aria-label="Siguiente: Pantalla 2 de 2 (Configuración)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Barra Inferior de Navegación y Temporizador de Inactividad -->
+        <footer class="totem-footer-bar">
+          <button type="button" class="btn-totem-back" data-nav-target="screen-software">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a Soluciones de Software</span>
+          </button>
+
+          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
+            <div class="inactivity-timer-pie">
+              <svg viewBox="0 0 36 36">
+                <path class="timer-circle-bg"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="timer-circle-progress"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              </svg>
+            </div>
+            <div class="inactivity-text">
+              Regreso automático en <span class="inactivity-countdown">45s</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ====================================================================
+           13.2 SUB-PANTALLA: AUTOGESTIÓN - PANTALLA 2 DE 2 (Configuración)
+           ==================================================================== -->
+      <section class="screen screen-software-showcase" id="screen-software-autogestion-2" data-product="autogestion"
+        data-step="2" aria-label="Autogestión - Pantalla 2 de 2: Configuración y Entornos">
+        <div class="content-wrapper showcase-content-wrapper">
+
+          <!-- Cabecera Superior: Pestañas de Navegación -->
+          <header class="showcase-header">
+            <nav class="showcase-steps-nav" aria-label="Navegación entre pantallas de Autogestión">
+              <button type="button" class="showcase-step-btn" data-nav-target="screen-software-autogestion-1">
+                <span class="step-badge">1</span>
+                <span class="step-label">Plataforma</span>
+              </button>
+              <button type="button" class="showcase-step-btn active" data-nav-target="screen-software-autogestion-2"
+                aria-current="page">
+                <span class="step-badge">2</span>
+                <span class="step-label">Configuración</span>
+              </button>
+            </nav>
+          </header>
+
+          <!-- Escenario Visual Central: Marco Holográfico con Imagen Nítida y Botones Laterales -->
+          <div class="showcase-viewer-container">
+            <!-- Botón Lateral Anterior -->
+            <button type="button" class="showcase-arrow-btn showcase-arrow-prev"
+              data-nav-target="screen-software-autogestion-1" aria-label="Anterior: Pantalla 1 de 2 (Plataforma)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Marco de Visualización con Resplandor Tecnológico -->
+            <div class="showcase-image-frame" data-nav-target="screen-software" role="button" tabindex="0"
+              title="Tocar para finalizar y volver a Soluciones de Software">
+              <div class="showcase-frame-glow"></div>
+              <img src="software/Autogestion/Autogestion 2.png"
+                alt="e-Flow Autogestión - Configuración y Entornos" class="showcase-img" loading="eager">
               <div class="showcase-tap-hint">
                 <span>Finalizar y volver a Software</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
