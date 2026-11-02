@@ -3555,8 +3555,8 @@ body {
 .software-wheel-frame {
   position: relative;
   z-index: 2;
-  width: clamp(260px, 34vh, 440px);
-  height: clamp(260px, 34vh, 440px);
+  width: clamp(312px, 41vh, 528px);
+  height: clamp(312px, 41vh, 528px);
   border-radius: 50%;
   background: #ffffff;
   padding: 8px;
@@ -3608,8 +3608,8 @@ body {
   }
 
   .software-wheel-frame {
-    width: clamp(260px, 32vh, 380px);
-    height: clamp(260px, 32vh, 380px);
+    width: clamp(312px, 38vh, 456px);
+    height: clamp(312px, 38vh, 456px);
   }
 
   .software-col-left,
