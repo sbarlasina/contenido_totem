@@ -1,0 +1,13 @@
+MODELO: SDDT
+
+ESPECIFICACIONES:
+
+- Pantalla de 21"
+- Dispensador de Tarjetas
+- Lecto-grabador de tarjetas
+- Cámara reconocimiento facial.
+- Teclado EPP
+- Biometría Dactilar
+- Lector QR / OCR / MZD / NFC
+- Impresora térmica 80 mm
+
