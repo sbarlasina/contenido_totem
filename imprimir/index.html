@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -241,7 +242,7 @@
       width: 220px;
       background: #fff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
       padding: 12px;
       text-align: center;
       border-radius: 4px;
@@ -281,7 +282,7 @@
       background: #dde3ea;
       padding: 14px;
       border-radius: 14px;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.05);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -366,7 +367,8 @@
         margin: 0mm;
       }
 
-      html, body {
+      html,
+      body {
         width: 80mm;
         margin: 0 !important;
         padding: 0 !important;
@@ -385,7 +387,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        width: 72mm; /* Área imprimible estándar en rollo de 80mm */
+        width: 72mm;
+        /* Área imprimible estándar en rollo de 80mm */
         margin: 0 auto;
         padding: 6mm 2mm 8mm 2mm;
         text-align: center;
@@ -440,6 +443,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- INTERFAZ DE USUARIO EN PANTALLA -->
@@ -456,28 +460,18 @@
           <div class="input-group">
             <label for="nombre">Nombre</label>
             <div class="input-wrapper">
-              <input
-                type="text"
-                id="nombre"
-                class="input-field active"
-                placeholder="Ej. Juan"
-                autocomplete="off"
-              />
-              <button type="button" class="clear-field-btn" onclick="clearField('nombre')" title="Borrar campo">✕</button>
+              <input type="text" id="nombre" class="input-field active" placeholder="Ej. Juan" autocomplete="off" />
+              <button type="button" class="clear-field-btn" onclick="clearField('nombre')"
+                title="Borrar campo">✕</button>
             </div>
           </div>
 
           <div class="input-group">
             <label for="apellido">Apellido</label>
             <div class="input-wrapper">
-              <input
-                type="text"
-                id="apellido"
-                class="input-field"
-                placeholder="Ej. Pérez"
-                autocomplete="off"
-              />
-              <button type="button" class="clear-field-btn" onclick="clearField('apellido')" title="Borrar campo">✕</button>
+              <input type="text" id="apellido" class="input-field" placeholder="Ej. Pérez" autocomplete="off" />
+              <button type="button" class="clear-field-btn" onclick="clearField('apellido')"
+                title="Borrar campo">✕</button>
             </div>
           </div>
         </div>
@@ -485,14 +479,9 @@
         <div class="input-group">
           <label for="empresa">Empresa</label>
           <div class="input-wrapper">
-            <input
-              type="text"
-              id="empresa"
-              class="input-field"
-              placeholder="Ej. Mi Empresa S.A."
-              autocomplete="off"
-            />
-            <button type="button" class="clear-field-btn" onclick="clearField('empresa')" title="Borrar campo">✕</button>
+            <input type="text" id="empresa" class="input-field" placeholder="Ej. Mi Empresa S.A." autocomplete="off" />
+            <button type="button" class="clear-field-btn" onclick="clearField('empresa')"
+              title="Borrar campo">✕</button>
           </div>
         </div>
 
@@ -502,7 +491,7 @@
           <button type="button" class="btn btn-reset" onclick="resetAll()">
             Limpiar Todo
           </button>
-          <button type="button" class="btn btn-submit" onclick="handleAccept()">
+          <button type="button" class="btn btn-submit" id="btn-submit" onclick="handleAccept()">
             🖨️ Aceptar e Imprimir Ticket
           </button>
         </div>
@@ -568,7 +557,8 @@
 
       <!-- Fila ZXCV -->
       <div class="kb-row">
-        <button type="button" class="key key-wide key-shift active" id="shift-btn" onclick="toggleShift()">⇧ Mayús</button>
+        <button type="button" class="key key-wide key-shift active" id="shift-btn" onclick="toggleShift()">⇧
+          Mayús</button>
         <button type="button" class="key letter" data-char="z">Z</button>
         <button type="button" class="key letter" data-char="x">X</button>
         <button type="button" class="key letter" data-char="c">C</button>
@@ -708,11 +698,20 @@
     }
 
     function showError(msg) {
-      document.getElementById('status-msg').textContent = msg;
+      const el = document.getElementById('status-msg');
+      el.style.color = 'var(--danger)';
+      el.textContent = msg;
+    }
+
+    function showSuccess(msg) {
+      const el = document.getElementById('status-msg');
+      el.style.color = 'var(--accent)';
+      el.textContent = msg;
     }
 
     function clearError() {
-      document.getElementById('status-msg').textContent = '';
+      const el = document.getElementById('status-msg');
+      el.textContent = '';
     }
 
     function buildWhatsAppUrl(nombre, apellido, empresa) {
@@ -753,7 +752,11 @@
       }
     }
 
+    let isPrinting = false;
+
     function handleAccept() {
+      if (isPrinting) return;
+
       const nombre = document.getElementById('nombre').value.trim();
       const apellido = document.getElementById('apellido').value.trim();
       const empresa = document.getElementById('empresa').value.trim();
@@ -767,6 +770,12 @@
       }
 
       clearError();
+      isPrinting = true;
+      const submitBtn = document.getElementById('btn-submit');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Enviando a impresora...';
+      }
 
       // Actualizar textos del ticket de impresión
       document.getElementById('print-sender-text').textContent = `${nombre} ${apellido}`;
@@ -787,16 +796,28 @@
       const canvas = tempDiv.querySelector('canvas');
       const printImg = document.getElementById('print-qr-img');
 
+      const triggerPrint = () => {
+        setTimeout(() => {
+          window.print();
+          showSuccess('✅ Ticket impreso. Listo para nuevo ingreso.');
+
+          setTimeout(() => {
+            resetAll();
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '🖨️ Aceptar e Imprimir Ticket';
+            }
+            isPrinting = false;
+          }, 2000);
+        }, 80);
+      };
+
       if (canvas) {
         const dataUrl = canvas.toDataURL('image/png');
-        printImg.onload = () => {
-          setTimeout(() => {
-            window.print();
-          }, 50);
-        };
+        printImg.onload = triggerPrint;
         printImg.src = dataUrl;
       } else {
-        window.print();
+        triggerPrint();
       }
     }
 
@@ -807,5 +828,5 @@
     });
   </script>
 </body>
-</html>
 
+</html>

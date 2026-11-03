@@ -3677,6 +3677,40 @@ body {
   transform: translateX(3px);
 }
 
+/* Tarjeta destacada con cinta esquinera "Nuevo" */
+.software-product-item.software-product-featured {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(0, 210, 255, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 26px rgba(0, 210, 255, 0.22);
+}
+
+.software-product-item.software-product-featured .software-item-body {
+  padding-right: 26px;
+}
+
+.software-corner-ribbon {
+  position: absolute;
+  top: 13px;
+  right: -28px;
+  width: 106px;
+  padding: 3px 0;
+  background: linear-gradient(135deg, #00e1ff 0%, #0077e6 100%);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-align: center;
+  transform: rotate(45deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5), 0 0 14px rgba(0, 210, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+  z-index: 3;
+  line-height: 1.25;
+}
+
 /* --------------------------------------------------------------------------
    ESTRUCTURA GENERAL DEL SHOWCASE (16:9 y 9:16)
    -------------------------------------------------------------------------- */
@@ -4026,7 +4060,9 @@ body {
     max-width: 100%;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    border-radius: 22px;
+    padding: 6px 10px;
   }
 
   /* Contenedor central: Cuadrícula con imagen arriba y flechas anterior/siguiente abajo */
