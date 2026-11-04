@@ -312,7 +312,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   gap: 12px;
-  width: clamp(270px, 22vw, 340px);
+  width: clamp(210px, 20vw, 320px);
   height: clamp(74px, 8.5vh, 92px);
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.94);
@@ -340,13 +340,13 @@ body {
 
 .floating-card-left {
   top: clamp(24px, 4vh, 48px);
-  left: clamp(24px, 3.5vw, 50px);
+  left: clamp(16px, 2.5vw, 40px);
   animation: float-left-badge 4s ease-in-out infinite;
 }
 
 .floating-card-right {
   top: clamp(24px, 4vh, 48px);
-  right: clamp(24px, 3.5vw, 50px);
+  right: clamp(16px, 2.5vw, 40px);
   animation: float-right-badge 4.5s ease-in-out infinite;
 }
 
@@ -426,10 +426,11 @@ body {
 /* Banner Interactivo "Pulse en la pantalla para comenzar" (Arrastrable) */
 .attract-touch-banner {
   position: absolute;
-  bottom: clamp(30px, 6vh, 60px);
+  top: clamp(24px, 4vh, 48px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 25;
+  bottom: auto;
+  z-index: 120 !important;
   pointer-events: auto;
   display: flex;
   flex-direction: column;
@@ -449,20 +450,22 @@ body {
   animation: none !important;
   transition: none !important;
   transform: scale(1.05) !important;
-  z-index: 60 !important;
+  z-index: 130 !important;
 }
 
 .touch-prompt-card {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 18px;
-  background: rgba(11, 37, 69, 0.85);
+  gap: clamp(12px, 1.4vw, 18px);
+  height: clamp(74px, 8.5vh, 92px);
+  box-sizing: border-box;
+  background: rgba(11, 37, 69, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(0, 168, 255, 0.45);
+  border: 1.5px solid rgba(0, 168, 255, 0.5);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), var(--shadow-glow);
-  padding: clamp(14px, 2.2vh, 22px) clamp(22px, 3.5vw, 36px);
-  border-radius: var(--radius-xl);
+  padding: 0 clamp(18px, 2vw, 28px);
+  border-radius: 999px;
   color: var(--text-inverse);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   animation: gentle-float 3s ease-in-out infinite;
@@ -477,8 +480,8 @@ body {
 
 .touch-icon-beacon {
   position: relative;
-  width: clamp(48px, 6vh, 64px);
-  height: clamp(48px, 6vh, 64px);
+  width: clamp(44px, 5.5vh, 56px);
+  height: clamp(44px, 5.5vh, 56px);
   border-radius: 50%;
   background: linear-gradient(135deg, var(--sidesys-cyan) 0%, var(--sidesys-blue) 100%);
   display: flex;
@@ -490,9 +493,9 @@ body {
 }
 
 .touch-icon-beacon svg {
-  width: 55%;
-  height: 55%;
-  fill: currentColor;
+  width: 62%;
+  height: 62%;
+  display: block;
 }
 
 .beacon-wave {
@@ -532,20 +535,58 @@ body {
 }
 
 .touch-prompt-title {
-  font-size: clamp(1.2rem, 2.2vh, 1.6rem);
+  font-size: clamp(1rem, 1.8vh, 1.35rem);
   font-weight: 700;
   letter-spacing: -0.3px;
   color: #ffffff;
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .touch-prompt-subtitle {
-  font-size: clamp(0.85rem, 1.5vh, 1rem);
+  font-size: clamp(0.72rem, 1.2vh, 0.88rem);
   color: #b3cde8;
   margin-top: 2px;
   font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .floating-logo-card {
+    width: clamp(130px, 22vw, 180px);
+    height: clamp(52px, 6.5vh, 64px);
+    padding: 0 clamp(8px, 1.2vw, 14px);
+  }
+
+  .floating-logo-sidesys-img {
+    height: clamp(26px, 3.8vh, 36px);
+  }
+
+  .floating-logo-eflow-img {
+    height: clamp(18px, 2.6vh, 26px);
+  }
+
+  .touch-prompt-card {
+    height: clamp(52px, 6.5vh, 64px);
+    padding: 0 clamp(10px, 1.4vw, 16px);
+    gap: 8px;
+  }
+
+  .touch-icon-beacon {
+    width: clamp(34px, 4.5vh, 42px);
+    height: clamp(34px, 4.5vh, 42px);
+  }
+
+  .touch-prompt-title {
+    font-size: clamp(0.78rem, 1.3vh, 0.95rem);
+  }
+
+  .touch-prompt-subtitle {
+    display: none;
+  }
 }
 
 .attract-media-status {
@@ -2702,8 +2743,9 @@ body {
     flex-direction: row;
     align-items: center;
     text-align: left;
-    padding: 24px 28px;
-    border-radius: var(--radius-lg);
+    height: clamp(74px, 8.5vh, 92px);
+    padding: 0 clamp(16px, 1.8vw, 24px);
+    border-radius: 999px;
   }
 
   .touch-prompt-text {
