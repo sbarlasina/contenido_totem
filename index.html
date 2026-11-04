@@ -14,7 +14,7 @@
     rel="stylesheet">
 
   <!-- Estilos del Tótem -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261103a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261103b">
 </head>
 
 <body>
@@ -30,8 +30,11 @@
 
     <!-- ======================================================================
          LOGOTIPOS FLOTANTES ARRASTRABLES (BURBUJAS) - SIEMPRE VISIBLES EN TODO EL SISTEMA
+         Pulsar: Abre el módulo de registro e impresión de ticket
+         Arrastrar: Permite reubicar las burbujas libremente por la pantalla
          ====================================================================== -->
-    <div class="floating-logo-card floating-card-left" id="floating-logo-sidesys" title="Arrastrar para mover">
+    <div class="floating-logo-card floating-card-left" id="floating-logo-sidesys"
+      title="Tocar para imprimir ticket / Arrastrar para mover">
       <div class="floating-drag-grip" aria-hidden="true">
         <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
           <circle cx="2" cy="2" r="1.5"></circle>
@@ -48,7 +51,8 @@
       </div>
     </div>
 
-    <div class="floating-logo-card floating-card-right" id="floating-logo-eflow" title="Arrastrar para mover">
+    <div class="floating-logo-card floating-card-right" id="floating-logo-eflow"
+      title="Tocar para imprimir ticket / Arrastrar para mover">
       <div class="floating-drag-grip" aria-hidden="true">
         <svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">
           <circle cx="2" cy="2" r="1.5"></circle>
@@ -4007,12 +4011,22 @@
       </div>
     </div>
 
+    <!-- ======================================================================
+         MODAL / OVERLAY DE REGISTRO E IMPRESIÓN DE TICKET
+         Acceso: Al tocar cualquiera de las 2 burbujas de logotipos (Sidesys / e-Flow)
+         ====================================================================== -->
+    <div id="modal-imprimir" class="modal-imprimir-overlay" aria-hidden="true">
+      <div class="modal-imprimir-container">
+        <iframe id="iframe-imprimir" src="about:blank" title="Módulo de Registro e Impresión Sidesys"></iframe>
+      </div>
+    </div>
+
   </div>
 
   <!-- Scripts del Sistema -->
-  <script src="videos/manifest.js?v=20261102d"></script>
-  <script src="assets/js/config.js?v=20261102d"></script>
-  <script src="assets/js/app.js?v=20261102d"></script>
+  <script src="videos/manifest.js?v=20261103a"></script>
+  <script src="assets/js/config.js?v=20261103a"></script>
+  <script src="assets/js/app.js?v=20261103a"></script>
 </body>
 
 </html>

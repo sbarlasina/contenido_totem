@@ -8,115 +8,562 @@
   <script src="qrcode.min.js"></script>
   <style>
     :root {
-      --primary: #0f4c81;
-      --primary-light: #1b6ca8;
-      --accent: #00a86b;
-      --accent-hover: #008f5a;
-      --bg: #f0f4f8;
-      --card-bg: #ffffff;
-      --text: #1e293b;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
-      --key-bg: #ffffff;
-      --key-active: #e2e8f0;
+      --navy-dark: #071626;
+      --navy-card: rgba(11, 37, 69, 0.82);
+      --navy-input: rgba(6, 20, 36, 0.8);
+      --navy-focus: rgba(15, 52, 96, 0.95);
+      --sidesys-blue: #0077e6;
+      --sidesys-blue-hover: #005bb3;
+      --sidesys-cyan: #00a8ff;
+      --sidesys-cyan-glow: rgba(0, 168, 255, 0.4);
+      --text-white: #ffffff;
+      --text-slate: #94a3b8;
+      --border-cyan: rgba(0, 168, 255, 0.28);
+      --border-active: #00d2ff;
       --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --success: #10b981;
     }
 
     * {
       box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    body {
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background-color: #030b14;
+      color: var(--text-white);
+      touch-action: manipulation;
+    }
+
+    /* ================= FONDO ANIMADO TECNOLÓGICO ================= */
+    .totem-global-background {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: #030b14;
+    }
+
+    .global-canvas-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .global-canvas-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(0, 168, 255, 0.08) 0%, rgba(6, 22, 40, 0.5) 60%, rgba(3, 11, 20, 0.92) 100%);
+      pointer-events: none;
     }
 
     /* ================= INTERFAZ DE PANTALLA ================= */
     .screen-ui {
+      position: relative;
+      z-index: 10;
       display: flex;
       flex-direction: column;
-      max-width: 1100px;
+      max-width: 1200px;
       width: 100%;
+      min-height: 100vh;
       margin: 0 auto;
-      padding: 16px 20px;
-      gap: 16px;
-      flex: 1;
+      padding: 16px 20px 24px 20px;
+      gap: 14px;
     }
 
-    header {
+    /* ================= 2. CABECERA: LOGOS + SALIR + CONTADOR ================= */
+    .top-branding-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.15);
+      gap: 16px;
+      width: 100%;
+      padding: 2px 0;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 1.75rem;
-      letter-spacing: 0.5px;
+    .floating-logo-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(210px, 20vw, 280px);
+      height: clamp(56px, 7vh, 68px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(0, 168, 255, 0.5);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 22px rgba(0, 168, 255, 0.3);
+      padding: 0 20px;
+      transition: all 0.3s ease;
+    }
+
+    .floating-logo-card:hover {
+      border-color: var(--sidesys-cyan);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 30px var(--sidesys-cyan-glow);
+      transform: translateY(-2px);
+    }
+
+    .floating-card-left {
+      animation: float-left-badge 4s ease-in-out infinite;
+    }
+
+    .floating-card-right {
+      animation: float-right-badge 4.5s ease-in-out infinite;
+    }
+
+    @keyframes float-left-badge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes float-right-badge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .floating-logo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+    }
+
+    .floating-logo-img {
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+    }
+
+    .floating-logo-sidesys-img {
+      height: clamp(34px, 4.5vh, 44px);
+      width: auto;
+      max-width: 100%;
+    }
+
+    .floating-logo-eflow-img {
+      height: clamp(28px, 3.8vh, 36px);
+      width: auto;
+      max-width: 100%;
+    }
+
+    /* Cluster Central: Contador de inactividad + Botón Salir */
+    .top-center-cluster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 1. Contador de regreso automático */
+    .inactivity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 37, 69, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(0, 168, 255, 0.45);
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #7dd3fc;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .inactivity-pie {
+      width: 22px;
+      height: 22px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inactivity-pie svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-circle-bg {
+      fill: none;
+      stroke: rgba(0, 168, 255, 0.2);
+      stroke-width: 3.5;
+    }
+
+    .timer-circle-progress {
+      fill: none;
+      stroke: var(--sidesys-cyan);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s linear;
+    }
+
+    .inactivity-countdown {
+      font-size: 0.9rem;
       font-weight: 800;
+      color: #ffffff;
+      min-width: 28px;
+      text-align: right;
+      letter-spacing: 0.5px;
     }
 
-    header span {
+    /* 2. Botón Salir del Formulario */
+    .btn-exit-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 37, 69, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(0, 168, 255, 0.6);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 168, 255, 0.3);
+      border-radius: 999px;
+      padding: 10px 20px;
+      color: #ffffff;
+      font-family: inherit;
       font-size: 0.95rem;
-      opacity: 0.9;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
     }
 
-    .top-section {
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 20px;
-      align-items: stretch;
+    .btn-exit-bubble:hover {
+      background: rgba(0, 119, 230, 0.65);
+      border-color: #00d2ff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 168, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-exit-bubble:active {
+      transform: translateY(1px);
     }
 
     @media (max-width: 820px) {
+      .top-branding-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .top-center-cluster {
+        order: -1;
+      }
+    }
+
+    /* ================= SECCIÓN SUPERIOR ================= */
+    .top-section {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
       .top-section {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Formulario */
-    .form-card {
-      background: var(--card-bg);
-      padding: 20px 24px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    .main-form-area {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 14px;
     }
 
+    /* ================= SECCIÓN ASESORES (AMPLIADA A 2 LÍNEAS COMPLETAS) ================= */
+    .card-panel {
+      background: var(--navy-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-cyan);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .panel-title svg {
+      color: var(--sidesys-cyan);
+    }
+
+    .panel-header-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-borrar-asesor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1.5px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-borrar-asesor:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.3);
+      color: #ffffff;
+      border-color: #ef4444;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-borrar-asesor:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.04);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-nuevo-asesor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 168, 255, 0.15);
+      border: 1.5px solid rgba(0, 168, 255, 0.45);
+      color: #38bdf8;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nuevo-asesor:hover {
+      background: rgba(0, 168, 255, 0.3);
+      color: #ffffff;
+      border-color: #00d2ff;
+      box-shadow: 0 0 14px var(--sidesys-cyan-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Contenedor amplio para 2 líneas completas de tarjetas sin scroll */
+    .asesores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      min-height: 140px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .asesores-grid::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .asesores-grid::-webkit-scrollbar-thumb {
+      background: rgba(0, 168, 255, 0.3);
+      border-radius: 4px;
+    }
+
+    .asesor-card {
+      position: relative;
+      background: rgba(7, 22, 38, 0.75);
+      border: 1.5px solid rgba(0, 168, 255, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 60px;
+      transition: all 0.2s ease;
+    }
+
+    .asesor-card:hover {
+      border-color: rgba(0, 168, 255, 0.5);
+      background: rgba(11, 37, 69, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .asesor-card.selected {
+      background: rgba(0, 119, 230, 0.28);
+      border-color: var(--border-active);
+      box-shadow: 0 0 18px rgba(0, 168, 255, 0.35);
+    }
+
+    .asesor-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sidesys-cyan) 0%, var(--sidesys-blue) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .asesor-card.selected .asesor-avatar {
+      box-shadow: 0 0 12px var(--sidesys-cyan);
+    }
+
+    .asesor-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .asesor-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .asesor-cargo {
+      font-size: 0.76rem;
+      color: #7dd3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .asesor-empresa {
+      font-size: 0.72rem;
+      color: var(--text-slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .asesor-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .asesor-card.selected .asesor-check {
+      background: var(--sidesys-cyan);
+      border-color: var(--sidesys-cyan);
+      color: #030b14;
+    }
+
+    .asesor-delete-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 0.8rem;
+      padding: 2px 5px;
+      cursor: pointer;
+      border-radius: 4px;
+      opacity: 0;
+      transition: all 0.15s ease;
+    }
+
+    .asesor-card:hover .asesor-delete-btn {
+      opacity: 1;
+    }
+
+    .asesor-delete-btn:hover {
+      background: var(--danger-bg);
+      color: #fca5a5;
+    }
+
+    /* ================= SECCIÓN DATOS DE CONTACTO ================= */
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .input-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .input-group label {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
+      color: #7dd3fc;
+      letter-spacing: 0.6px;
     }
 
     .input-wrapper {
@@ -127,22 +574,27 @@
 
     .input-field {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 1.2rem;
+      padding: 10px 14px;
+      font-size: 1.1rem;
       font-weight: 600;
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border-cyan);
       border-radius: 10px;
-      background: #f8fafc;
-      color: var(--text);
+      background: var(--navy-input);
+      color: #ffffff;
       outline: none;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
       cursor: pointer;
     }
 
+    .input-field::placeholder {
+      color: #475569;
+      font-weight: 400;
+    }
+
     .input-field.active {
-      border-color: var(--primary-light);
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(27, 108, 168, 0.15);
+      border-color: var(--border-active);
+      background: var(--navy-focus);
+      box-shadow: 0 0 16px rgba(0, 168, 255, 0.35);
     }
 
     .clear-field-btn {
@@ -151,31 +603,40 @@
       background: none;
       border: none;
       font-size: 1.1rem;
-      color: var(--text-muted);
+      color: #64748b;
       cursor: pointer;
       padding: 4px 8px;
       border-radius: 6px;
+      transition: color 0.15s ease;
     }
 
     .clear-field-btn:hover {
-      background: #e2e8f0;
-      color: var(--danger);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fca5a5;
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f87171;
+      min-height: 18px;
+      margin: 0;
     }
 
     .actions-bar {
       display: flex;
       gap: 12px;
-      margin-top: 6px;
+      margin-top: 2px;
     }
 
     .btn {
       border: none;
       border-radius: 10px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      padding: 14px 20px;
+      padding: 12px 20px;
       cursor: pointer;
-      transition: transform 0.08s ease, background-color 0.15s ease;
+      transition: transform 0.1s ease, box-shadow 0.2s ease, background-color 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -187,176 +648,279 @@
     }
 
     .btn-reset {
-      background: #e2e8f0;
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
       flex: 0 0 auto;
     }
 
     .btn-reset:hover {
-      background: #cbd5e1;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
     }
 
     .btn-submit {
-      background: var(--accent);
+      background: linear-gradient(135deg, #0088ff 0%, #005bb3 100%);
+      border: 1px solid rgba(0, 210, 255, 0.5);
       color: #ffffff;
       flex: 1;
-      font-size: 1.25rem;
-      box-shadow: 0 4px 12px rgba(0, 168, 107, 0.25);
+      font-size: 1.15rem;
+      box-shadow: 0 4px 20px rgba(0, 136, 255, 0.4);
     }
 
     .btn-submit:hover {
-      background: var(--accent-hover);
+      background: linear-gradient(135deg, #0099ff 0%, #0066cc 100%);
+      box-shadow: 0 6px 26px rgba(0, 210, 255, 0.55);
+      transform: translateY(-2px);
     }
 
-    .status-msg {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--danger);
-      min-height: 20px;
-      margin: 0;
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
     }
 
-    /* Vista previa del ticket en pantalla */
+    /* ================= VISTA PREVIA DEL TICKET ================= */
     .preview-card {
-      background: var(--card-bg);
+      background: var(--navy-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px dashed rgba(0, 168, 255, 0.35);
+      border-radius: 14px;
       padding: 16px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px dashed var(--border);
     }
 
     .preview-label {
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--text-muted);
+      color: #7dd3fc;
       margin-bottom: 8px;
       font-weight: 700;
     }
 
     .ticket-preview-box {
-      width: 220px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-      padding: 12px;
+      width: 230px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      padding: 14px 12px;
       text-align: center;
-      border-radius: 4px;
+      border-radius: 6px;
+      color: #000000;
     }
 
     .ticket-preview-title {
       font-size: 1.35rem;
-      font-weight: 800;
-      margin: 0 0 8px 0;
-      color: #000;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      color: #000000;
+      letter-spacing: 0.5px;
     }
 
     #qr-screen-preview {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 150px;
-      margin: 6px 0;
+      min-height: 140px;
+      margin: 4px 0;
     }
 
     #qr-screen-preview img,
     #qr-screen-preview canvas {
-      max-width: 150px;
+      max-width: 140px;
       height: auto;
     }
 
     .ticket-preview-meta {
-      font-size: 0.75rem;
-      color: #333;
+      font-size: 0.72rem;
+      color: #1e293b;
       margin-top: 6px;
       word-break: break-word;
-      line-height: 1.3;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .ticket-preview-meta strong {
+      color: #000;
     }
 
     /* ================= TECLADO VIRTUAL ================= */
     .keyboard-card {
-      background: #dde3ea;
-      padding: 14px;
+      position: relative;
+      z-index: 1010;
+      background: rgba(7, 22, 38, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-cyan);
+      padding: 12px;
       border-radius: 14px;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .kb-row {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .key {
-      background: var(--key-bg);
-      border: none;
-      border-bottom: 3px solid #b8c4d0;
+      background: rgba(15, 42, 74, 0.85);
+      border: 1px solid rgba(0, 168, 255, 0.22);
+      border-bottom: 3px solid rgba(0, 168, 255, 0.4);
       border-radius: 8px;
-      height: 54px;
-      min-width: 44px;
+      height: 52px;
+      min-width: 42px;
       flex: 1;
-      max-width: 78px;
+      max-width: 76px;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--text);
+      color: #ffffff;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.05s ease;
-      padding: 0 6px;
+      padding: 0 4px;
     }
 
     .key:active {
       transform: translateY(2px);
       border-bottom-width: 1px;
-      background: var(--key-active);
+      background: var(--sidesys-blue);
     }
 
     .key-wide {
       max-width: 130px;
       flex: 1.6;
-      font-size: 1rem;
-      background: #f1f5f9;
+      font-size: 0.95rem;
+      background: rgba(21, 54, 94, 0.85);
     }
 
     .key-space {
       max-width: 380px;
       flex: 4.5;
-      font-size: 1rem;
-      color: var(--text-muted);
+      font-size: 0.95rem;
+      color: #94a3b8;
     }
 
     .key-action {
-      background: var(--primary-light);
-      color: #fff;
-      border-bottom-color: var(--primary);
+      background: linear-gradient(135deg, #0088ff, #005bb3);
+      color: #ffffff;
+      border-bottom-color: #004488;
     }
 
     .key-action:active {
-      background: var(--primary);
+      background: #005bb3;
     }
 
     .key-shift.active {
-      background: var(--primary);
-      color: #fff;
-      border-bottom-color: #082f52;
+      background: #0077e6;
+      border-color: #00d2ff;
+      border-bottom-color: #004488;
+      box-shadow: 0 0 12px var(--sidesys-cyan-glow);
     }
 
     .key-danger {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-bottom-color: #fca5a5;
+      background: rgba(185, 28, 28, 0.35);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+      border-bottom-color: #ef4444;
     }
 
-    /* ================= TICKET DE IMPRESIÓN (80mm) ================= */
+    /* ================= MODAL NUEVO ASESOR ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 11, 20, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 240px 20px;
+      overflow-y: auto;
+      animation: fadeInModal 0.2s ease-out;
+    }
+
+    @keyframes fadeInModal {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(11, 37, 69, 0.95);
+      border: 1.5px solid var(--border-active);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 35px var(--sidesys-cyan-glow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 168, 255, 0.25);
+      padding-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* ================= TICKET DE IMPRESIÓN (80MM) ================= */
     #print-ticket {
       display: none;
     }
@@ -376,19 +940,18 @@
         color: #000000 !important;
       }
 
-      /* Ocultar toda la interfaz web al imprimir */
-      .screen-ui {
+      .totem-global-background,
+      .screen-ui,
+      .modal-overlay {
         display: none !important;
       }
 
-      /* Mostrar únicamente el ticket de 80mm */
       #print-ticket {
         display: flex !important;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
         width: 72mm;
-        /* Área imprimible estándar en rollo de 80mm */
         margin: 0 auto;
         padding: 6mm 2mm 8mm 2mm;
         text-align: center;
@@ -400,7 +963,7 @@
       .print-title {
         font-size: 26pt;
         font-weight: 900;
-        margin: 0 0 5mm 0;
+        margin: 0 0 4mm 0;
         letter-spacing: 0.5px;
         color: #000000;
       }
@@ -419,22 +982,37 @@
         display: block;
       }
 
-      .print-Sender {
-        font-size: 10pt;
-        font-weight: 700;
-        margin: 2mm 0 0 0;
+      .print-section-dest {
+        margin-top: 2mm;
+        font-size: 9.5pt;
         line-height: 1.3;
-        word-break: break-word;
       }
 
-      .print-company {
+      .print-dest-name {
+        font-size: 11pt;
+        font-weight: 800;
+      }
+
+      .print-dest-meta {
+        font-size: 9pt;
+        color: #222;
+      }
+
+      .print-section-sender {
+        margin-top: 3mm;
+        border-top: 1px dotted #888;
+        padding-top: 2mm;
         font-size: 9.5pt;
-        font-weight: 400;
-        margin: 1mm 0 0 0;
+        line-height: 1.3;
+      }
+
+      .print-sender-name {
+        font-size: 10.5pt;
+        font-weight: 800;
       }
 
       .print-cut-line {
-        margin-top: 6mm;
+        margin-top: 5mm;
         width: 100%;
         border-top: 1px dashed #000;
         padding-top: 2mm;
@@ -446,58 +1024,164 @@
 
 <body>
 
+  <!-- FONDO ANIMADO TECNOLÓGICO SIDESYS -->
+  <div class="totem-global-background">
+    <canvas id="bg-canvas" class="global-canvas-bg"></canvas>
+    <div class="global-canvas-overlay"></div>
+  </div>
+
   <!-- INTERFAZ DE USUARIO EN PANTALLA -->
   <div class="screen-ui">
-    <header>
-      <h1>Sidesys</h1>
-      <span>Registro e Impresión de Ticket QR</span>
-    </header>
 
-    <div class="top-section">
-      <!-- Formulario de ingreso -->
-      <div class="form-card">
-        <div class="form-row">
-          <div class="input-group">
-            <label for="nombre">Nombre</label>
-            <div class="input-wrapper">
-              <input type="text" id="nombre" class="input-field active" placeholder="Ej. Juan" autocomplete="off" />
-              <button type="button" class="clear-field-btn" onclick="clearField('nombre')"
-                title="Borrar campo">✕</button>
-            </div>
-          </div>
-
-          <div class="input-group">
-            <label for="apellido">Apellido</label>
-            <div class="input-wrapper">
-              <input type="text" id="apellido" class="input-field" placeholder="Ej. Pérez" autocomplete="off" />
-              <button type="button" class="clear-field-btn" onclick="clearField('apellido')"
-                title="Borrar campo">✕</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label for="empresa">Empresa</label>
-          <div class="input-wrapper">
-            <input type="text" id="empresa" class="input-field" placeholder="Ej. Mi Empresa S.A." autocomplete="off" />
-            <button type="button" class="clear-field-btn" onclick="clearField('empresa')"
-              title="Borrar campo">✕</button>
-          </div>
-        </div>
-
-        <p id="status-msg" class="status-msg"></p>
-
-        <div class="actions-bar">
-          <button type="button" class="btn btn-reset" onclick="resetAll()">
-            Limpiar Todo
-          </button>
-          <button type="button" class="btn btn-submit" id="btn-submit" onclick="handleAccept()">
-            🖨️ Aceptar e Imprimir Ticket
-          </button>
+    <!-- ================= 2. CABECERA: LOGOS + SALIR + CONTADOR ================= -->
+    <div class="top-branding-row">
+      <!-- Burbuja Logo Sidesys (Izquierda) -->
+      <div class="floating-logo-card floating-card-left" title="Sidesys IT Solutions">
+        <div class="floating-logo-wrapper">
+          <img src="img/logo-sidesys.png" alt="Sidesys IT Solutions" class="floating-logo-img floating-logo-sidesys-img"
+            draggable="false" />
         </div>
       </div>
 
-      <!-- Vista previa en vivo del Ticket 80mm -->
+      <!-- Centro: Contador de inactividad + Botón Salir del Formulario -->
+      <div class="top-center-cluster">
+        <!-- Contador de inactividad con animación circular -->
+        <div class="inactivity-badge" id="inactivity-badge"
+          title="Regreso automático a la pantalla principal por inactividad">
+          <div class="inactivity-pie">
+            <svg viewBox="0 0 36 36">
+              <path class="timer-circle-bg"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+              <path class="timer-circle-progress" id="timer-progress" stroke-dasharray="100, 100" stroke-dashoffset="0"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+            </svg>
+          </div>
+          <span class="inactivity-countdown" id="inactivity-text">45s</span>
+        </div>
+
+        <!-- Botón Salir del formulario (reemplaza la etiqueta anterior) -->
+        <button type="button" class="btn-exit-bubble" onclick="returnToSystem()"
+          title="Salir del formulario y volver al sistema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Salir del formulario</span>
+        </button>
+      </div>
+
+      <!-- Burbuja Logo e-Flow (Derecha) -->
+      <div class="floating-logo-card floating-card-right" title="e-Flow Suite">
+        <div class="floating-logo-wrapper">
+          <img src="img/logo-eflow.png" alt="e-Flow Suite" class="floating-logo-img floating-logo-eflow-img"
+            draggable="false" />
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN PRINCIPAL: ASESORES + CONTACTO + VISTA PREVIA -->
+    <div class="top-section">
+      <div class="main-form-area">
+
+        <!-- ================= SECCIÓN ASESORES ================= -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Asesor</span>
+            </div>
+            <div class="panel-header-buttons">
+              <button type="button" class="btn-borrar-asesor" id="btn-borrar-asesor" onclick="deleteSelectedAsesor()"
+                title="Eliminar el asesor actualmente marcado" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                <span>Borrar Asesor Marcado</span>
+              </button>
+              <button type="button" class="btn-nuevo-asesor" onclick="openNuevoAsesorModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Nuevo Asesor</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="asesores-grid" id="asesores-container">
+            <!-- Se renderizan dinámicamente las tarjetas de asesores -->
+          </div>
+        </div>
+
+        <!-- ================= SECCIÓN DATOS DE CONTACTO ================= -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L1 7"></path>
+              </svg>
+              <span>Datos de Contacto</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="nombre">Nombre</label>
+              <div class="input-wrapper">
+                <input type="text" id="nombre" class="input-field active" placeholder="Ej. Juan" autocomplete="off" />
+                <button type="button" class="clear-field-btn" onclick="clearField('nombre')"
+                  title="Borrar campo">✕</button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="apellido">Apellido</label>
+              <div class="input-wrapper">
+                <input type="text" id="apellido" class="input-field" placeholder="Ej. Pérez" autocomplete="off" />
+                <button type="button" class="clear-field-btn" onclick="clearField('apellido')"
+                  title="Borrar campo">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="empresa">Empresa</label>
+            <div class="input-wrapper">
+              <input type="text" id="empresa" class="input-field" placeholder="Ej. Mi Empresa S.A."
+                autocomplete="off" />
+              <button type="button" class="clear-field-btn" onclick="clearField('empresa')"
+                title="Borrar campo">✕</button>
+            </div>
+          </div>
+
+          <p id="status-msg" class="status-msg"></p>
+
+          <div class="actions-bar">
+            <button type="button" class="btn btn-reset" onclick="resetAll()">
+              Limpiar Todo
+            </button>
+            <button type="button" class="btn btn-submit" id="btn-submit" onclick="handleAccept()">
+              🖨️ Aceptar e Imprimir Ticket
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= VISTA PREVIA DEL TICKET (80MM) ================= -->
       <div class="preview-card">
         <div class="preview-label">Vista Previa Ticket 80mm</div>
         <div class="ticket-preview-box">
@@ -510,7 +1194,65 @@
       </div>
     </div>
 
-    <!-- Teclado Virtual Alfanumérico -->
+    <!-- ================= MODAL NUEVO ASESOR ================= -->
+    <div id="modal-asesor" class="modal-overlay" style="display: none;" onclick="if (event.target === this) closeNuevoAsesorModal()">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: var(--sidesys-cyan);">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span>Nuevo Asesor</span>
+          </h3>
+          <button type="button" class="modal-close-btn" onclick="closeNuevoAsesorModal()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="input-group">
+            <label for="nuevo-asesor-nombre">Nombre y Apellido</label>
+            <div class="input-wrapper">
+              <input type="text" id="nuevo-asesor-nombre" class="input-field" placeholder="Ej. Sebastián Barlasina"
+                autocomplete="off" />
+              <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-nombre')">✕</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="nuevo-asesor-cargo">Cargo</label>
+            <div class="input-wrapper">
+              <input type="text" id="nuevo-asesor-cargo" class="input-field" placeholder="Ej. Director Comercial"
+                autocomplete="off" />
+              <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-cargo')">✕</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="nuevo-asesor-empresa">Empresa</label>
+            <div class="input-wrapper">
+              <input type="text" id="nuevo-asesor-empresa" class="input-field" placeholder="Ej. Sidesys"
+                autocomplete="off" />
+              <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-empresa')">✕</button>
+            </div>
+          </div>
+
+          <p id="asesor-status-msg" class="status-msg"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-reset" onclick="closeNuevoAsesorModal()">Cancelar</button>
+          <button type="button" class="btn btn-submit" style="flex: initial; padding: 10px 22px;"
+            onclick="saveNuevoAsesor()">
+            Guardar Asesor
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TECLADO VIRTUAL ALFANUMÉRICO ================= -->
     <div class="keyboard-card" id="virtual-keyboard">
       <!-- Fila numérica -->
       <div class="kb-row">
@@ -524,7 +1266,7 @@
         <button type="button" class="key" data-char="8">8</button>
         <button type="button" class="key" data-char="9">9</button>
         <button type="button" class="key" data-char="0">0</button>
-        <button type="button" class="key key-wide key-danger" onclick="handleBackspace()">⌫ Borrar</button>
+        <button type="button" class="key key-wide key-danger" id="kb-backspace-btn">⌫ Borrar</button>
       </div>
 
       <!-- Fila QWERTY -->
@@ -557,8 +1299,7 @@
 
       <!-- Fila ZXCV -->
       <div class="kb-row">
-        <button type="button" class="key key-wide key-shift active" id="shift-btn" onclick="toggleShift()">⇧
-          Mayús</button>
+        <button type="button" class="key key-wide key-shift active" id="shift-btn">⇧ Mayús</button>
         <button type="button" class="key letter" data-char="z">Z</button>
         <button type="button" class="key letter" data-char="x">X</button>
         <button type="button" class="key letter" data-char="c">C</button>
@@ -568,72 +1309,527 @@
         <button type="button" class="key letter" data-char="m">M</button>
         <button type="button" class="key" data-char=".">.</button>
         <button type="button" class="key" data-char="-">-</button>
-        <button type="button" class="key" data-char="&">&amp;</button>
+        <button type="button" class="key" data-char="@">@</button>
       </div>
 
-      <!-- Fila Barra Espaciadora y Navegación -->
+      <!-- Fila Espaciadora y Navegación -->
       <div class="kb-row">
-        <button type="button" class="key key-wide" onclick="prevField()">⬅ Anterior</button>
+        <button type="button" class="key key-wide" id="kb-prev-btn">⬅ Anterior</button>
         <button type="button" class="key key-space" data-char=" ">ESPACIO</button>
-        <button type="button" class="key key-wide key-action" onclick="nextField()">Siguiente ➔</button>
+        <button type="button" class="key key-wide key-action" id="kb-next-btn">Siguiente ➔</button>
       </div>
     </div>
   </div>
 
-  <!-- ÁREA DE IMPRESIÓN (TICKET 80MM) -->
+  <!-- ================= TICKET DE IMPRESIÓN (80MM) ================= -->
   <div id="print-ticket">
     <h1 class="print-title">Sidesys</h1>
     <div class="print-qr-container">
       <img id="print-qr-img" alt="Código QR WhatsApp" />
     </div>
-    <p class="print-Sender" id="print-sender-text"></p>
-    <p class="print-company" id="print-company-text"></p>
+
+    <div class="print-section-dest">
+      <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.5px; color: #444;">Para</div>
+      <div class="print-dest-name" id="print-dest-name"></div>
+      <div class="print-dest-meta" id="print-dest-meta"></div>
+    </div>
+
+    <div class="print-section-sender" id="print-section-sender">
+      <div style="font-size: 8pt; text-transform: uppercase; letter-spacing: 0.5px; color: #444;">Contacto</div>
+      <div class="print-sender-name" id="print-sender-name"></div>
+    </div>
+
     <div class="print-cut-line">Escaneá el QR con tu cámara</div>
   </div>
 
   <script>
-    const fields = ['nombre', 'apellido', 'empresa'];
+    // =========================================================================
+    // 1. FONDO ANIMADO TECNOLÓGICO SIDESYS
+    // =========================================================================
+    function initTechCanvasBackground() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const count = 35;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7,
+          radius: Math.random() * 2.5 + 1
+        });
+      }
+
+      let angle = 0;
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#061628');
+        grad.addColorStop(0.5, '#0b2447');
+        grad.addColorStop(1, '#040e1b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 168, 255, 0.16)';
+        ctx.lineWidth = 2;
+        for (let j = 0; j < 3; j++) {
+          ctx.beginPath();
+          for (let x = 0; x < width; x += 15) {
+            const y = height * 0.5 + Math.sin(x * 0.003 + angle + j) * 80 + Math.cos(x * 0.001 + angle * 0.5) * 40;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        angle += 0.01;
+        requestAnimationFrame(render);
+      }
+      render();
+    }
+
+    // =========================================================================
+    // 4. BASE DE DATOS LOCAL PARA ASESORES (IndexedDB + localStorage sincrónico)
+    // Sin instalación en la PC, 100% permanente al cerrar o reiniciar la app
+    // =========================================================================
+    const DB_NAME = 'SidesysImpresionDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'asesores';
+
+    const DEFAULT_ASESORES = [
+      {
+        id: 'asesor-default-1',
+        nombre: 'Sebastián Barlasina',
+        cargo: 'Director Comercial',
+        empresa: 'Sidesys'
+      }
+    ];
+
+    const AsesoresStorage = {
+      db: null,
+
+      init() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            console.warn('[AsesoresDB] IndexedDB no soportado, usando fallback localStorage');
+            resolve(null);
+            return;
+          }
+          try {
+            const request = window.indexedDB.open(DB_NAME, DB_VERSION);
+            request.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              }
+            };
+            request.onsuccess = (e) => {
+              this.db = e.target.result;
+              resolve(this.db);
+            };
+            request.onerror = (e) => {
+              console.warn('[AsesoresDB] Error abriendo IndexedDB:', e);
+              resolve(null);
+            };
+          } catch (err) {
+            console.warn('[AsesoresDB] Excepción en init:', err);
+            resolve(null);
+          }
+        });
+      },
+
+      async getAll() {
+        if (!this.db) {
+          return this.getFromLocalStorage();
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = this.db.transaction(STORE_NAME, 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = () => {
+              if (Array.isArray(req.result) && req.result.length > 0) {
+                // Sincronizar hacia localStorage
+                this.saveToLocalStorage(req.result);
+                resolve(req.result);
+              } else {
+                // Si la base de datos está vacía, recuperar de localStorage o por defecto
+                const fallback = this.getFromLocalStorage();
+                this.saveAll(fallback);
+                resolve(fallback);
+              }
+            };
+            req.onerror = () => resolve(this.getFromLocalStorage());
+          } catch (e) {
+            resolve(this.getFromLocalStorage());
+          }
+        });
+      },
+
+      saveAll(items) {
+        this.saveToLocalStorage(items);
+        if (!this.db) return;
+        try {
+          const tx = this.db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.clear();
+          items.forEach(item => store.put(item));
+        } catch (e) {
+          console.warn('[AsesoresDB] Error en saveAll:', e);
+        }
+      },
+
+      getFromLocalStorage() {
+        try {
+          const s = localStorage.getItem('totem_asesores');
+          if (s) {
+            const parsed = JSON.parse(s);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) { }
+        return [...DEFAULT_ASESORES];
+      },
+
+      saveToLocalStorage(items) {
+        try {
+          localStorage.setItem('totem_asesores', JSON.stringify(items));
+        } catch (e) { }
+      }
+    };
+
+    let asesores = [];
+    let selectedAsesorId = null;
+
+    async function loadAsesores() {
+      await AsesoresStorage.init();
+
+      // Purgado inicial solicitado: eliminar todos los asesores creados anteriormente y dejar 1 solo
+      const hasInitialClean = localStorage.getItem('totem_asesores_initial_cleanup_done');
+      if (!hasInitialClean) {
+        asesores = [...DEFAULT_ASESORES];
+        AsesoresStorage.saveAll(asesores);
+        selectedAsesorId = DEFAULT_ASESORES[0].id;
+        try {
+          localStorage.setItem('totem_selected_asesor', selectedAsesorId);
+          localStorage.setItem('totem_asesores_initial_cleanup_done', 'true');
+        } catch (e) { }
+      } else {
+        asesores = await AsesoresStorage.getAll();
+        if (!Array.isArray(asesores) || asesores.length === 0) {
+          asesores = [...DEFAULT_ASESORES];
+          AsesoresStorage.saveAll(asesores);
+        }
+
+        const savedSelected = localStorage.getItem('totem_selected_asesor');
+        if (savedSelected && asesores.some(a => a.id === savedSelected)) {
+          selectedAsesorId = savedSelected;
+        } else {
+          selectedAsesorId = asesores[0].id;
+        }
+      }
+
+      renderAsesores();
+      updateLivePreview();
+    }
+
+    function getSelectedAsesor() {
+      return asesores.find(a => a.id === selectedAsesorId) || asesores[0] || null;
+    }
+
+    function selectAsesor(id) {
+      selectedAsesorId = id;
+      try { localStorage.setItem('totem_selected_asesor', id); } catch (e) { }
+      renderAsesores();
+      updateLivePreview();
+      notifyUserActivity();
+    }
+
+    function deleteSelectedAsesor() {
+      if (asesores.length <= 1) {
+        alert('Debe mantenerse al menos un asesor registrado.');
+        return;
+      }
+      if (!selectedAsesorId) {
+        selectedAsesorId = asesores[0].id;
+      }
+      deleteAsesor(selectedAsesorId);
+    }
+
+    function deleteAsesor(id, e) {
+      if (e) e.stopPropagation();
+      if (asesores.length <= 1) {
+        alert('Debe mantenerse al menos un asesor registrado.');
+        return;
+      }
+      asesores = asesores.filter(a => a.id !== id);
+      if (selectedAsesorId === id) {
+        selectedAsesorId = asesores[0].id;
+      }
+      AsesoresStorage.saveAll(asesores);
+      try { localStorage.setItem('totem_selected_asesor', selectedAsesorId); } catch (e) { }
+      renderAsesores();
+      updateLivePreview();
+      notifyUserActivity();
+    }
+
+    function getInitials(name) {
+      if (!name) return 'A';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return name.slice(0, 2).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAsesores() {
+      const container = document.getElementById('asesores-container');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      asesores.forEach(asesor => {
+        const isSelected = asesor.id === selectedAsesorId;
+        const card = document.createElement('div');
+        card.className = `asesor-card ${isSelected ? 'selected' : ''}`;
+        card.onclick = () => selectAsesor(asesor.id);
+
+        const initials = getInitials(asesor.nombre);
+
+        card.innerHTML = `
+          <div class="asesor-avatar">${escapeHtml(initials)}</div>
+          <div class="asesor-info">
+            <span class="asesor-name" title="${escapeHtml(asesor.nombre)}">${escapeHtml(asesor.nombre)}</span>
+            <span class="asesor-cargo" title="${escapeHtml(asesor.cargo)}">${escapeHtml(asesor.cargo)}</span>
+            <span class="asesor-empresa" title="${escapeHtml(asesor.empresa)}">${escapeHtml(asesor.empresa)}</span>
+          </div>
+          <div class="asesor-check">
+            ${isSelected ? '✓' : ''}
+          </div>
+          ${asesores.length > 1 ? `<button type="button" class="asesor-delete-btn" title="Eliminar Asesor" onclick="deleteAsesor('${asesor.id}', event)">✕</button>` : ''}
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Actualizar estado dinámico del botón "Borrar Asesor Marcado"
+      const btnBorrar = document.getElementById('btn-borrar-asesor');
+      if (btnBorrar) {
+        if (asesores.length <= 1) {
+          btnBorrar.disabled = true;
+          btnBorrar.title = 'No se puede eliminar: debe mantenerse al menos un asesor registrado';
+        } else {
+          btnBorrar.disabled = false;
+          const current = getSelectedAsesor();
+          btnBorrar.title = current ? `Eliminar al asesor marcado: ${current.nombre}` : 'Eliminar al asesor marcado';
+        }
+      }
+
+      const selectedCard = container.querySelector('.asesor-card.selected');
+      if (selectedCard) {
+        try {
+          selectedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) { }
+      }
+    }
+
+    function openNuevoAsesorModal() {
+      const modal = document.getElementById('modal-asesor');
+      if (!modal) return;
+      document.getElementById('nuevo-asesor-nombre').value = '';
+      document.getElementById('nuevo-asesor-cargo').value = '';
+      document.getElementById('nuevo-asesor-empresa').value = '';
+      document.getElementById('asesor-status-msg').textContent = '';
+      modal.style.display = 'flex';
+      setActiveField('nuevo-asesor-nombre');
+      notifyUserActivity();
+    }
+
+    function closeNuevoAsesorModal() {
+      const modal = document.getElementById('modal-asesor');
+      if (!modal) return;
+      modal.style.display = 'none';
+      setActiveField('nombre');
+      notifyUserActivity();
+    }
+
+    function saveNuevoAsesor() {
+      const nombre = document.getElementById('nuevo-asesor-nombre').value.trim();
+      const cargo = document.getElementById('nuevo-asesor-cargo').value.trim();
+      const empresa = document.getElementById('nuevo-asesor-empresa').value.trim();
+      const msgEl = document.getElementById('asesor-status-msg');
+
+      if (!nombre || !cargo || !empresa) {
+        msgEl.textContent = '⚠️ Complete Nombre y Apellido, Cargo y Empresa.';
+        return;
+      }
+
+      const newId = 'asesor-' + Date.now();
+      const nuevo = { id: newId, nombre, cargo, empresa };
+      asesores.push(nuevo);
+      selectedAsesorId = newId;
+
+      AsesoresStorage.saveAll(asesores);
+      try { localStorage.setItem('totem_selected_asesor', newId); } catch (e) { }
+
+      renderAsesores();
+      closeNuevoAsesorModal();
+      updateLivePreview();
+      notifyUserActivity();
+    }
+
+    // =========================================================================
+    // 5. TECLADO VIRTUAL ALFANUMÉRICO Y GESTIÓN DE CAMPOS
+    // =========================================================================
+    const contactFields = ['nombre', 'apellido', 'empresa'];
+    const asesorFields = ['nuevo-asesor-nombre', 'nuevo-asesor-cargo', 'nuevo-asesor-empresa'];
+    const allFields = [...contactFields, ...asesorFields];
+
     let activeFieldId = 'nombre';
-    let isShift = true; // Inicia en mayúscula para la primera letra
-    const WHATSAPP_PHONE = '5491135888500'; // +54 9 11 35888500
+    let isShift = true;
+    const WHATSAPP_PHONE = '5491135888500';
 
-    // Inicializar eventos en campos de texto
-    fields.forEach((id) => {
-      const el = document.getElementById(id);
-      el.addEventListener('focus', () => setActiveField(id));
-      el.addEventListener('click', () => setActiveField(id));
-      el.addEventListener('input', () => {
-        clearError();
-        updateLivePreview();
+    function initFields() {
+      allFields.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('focus', () => setActiveField(id));
+        el.addEventListener('click', () => setActiveField(id));
+        el.addEventListener('pointerdown', () => setActiveField(id));
+        el.addEventListener('input', () => {
+          clearError();
+          const asesorMsg = document.getElementById('asesor-status-msg');
+          if (asesorMsg) asesorMsg.textContent = '';
+          updateLivePreview();
+          notifyUserActivity();
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (id === 'nuevo-asesor-nombre') setActiveField('nuevo-asesor-cargo');
+            else if (id === 'nuevo-asesor-cargo') setActiveField('nuevo-asesor-empresa');
+            else if (id === 'nuevo-asesor-empresa') saveNuevoAsesor();
+            else if (id === 'nombre') setActiveField('apellido');
+            else if (id === 'apellido') setActiveField('empresa');
+            else if (id === 'empresa') handleAccept();
+          } else if (e.key === 'Escape') {
+            const modalEl = document.getElementById('modal-asesor');
+            if (modalEl && modalEl.style.display === 'flex') {
+              closeNuevoAsesorModal();
+            }
+          }
+        });
       });
-    });
+    }
 
-    // Inicializar teclas del teclado virtual
-    document.querySelectorAll('.key[data-char]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const rawChar = btn.getAttribute('data-char');
-        insertChar(rawChar);
+    function initVirtualKeyboard() {
+      document.querySelectorAll('.key[data-char]').forEach((btn) => {
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); // Evita perder el foco del input
+        });
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const rawChar = btn.getAttribute('data-char');
+          insertChar(rawChar);
+        });
       });
-    });
+
+      const bsBtn = document.getElementById('kb-backspace-btn');
+      if (bsBtn) {
+        bsBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+        bsBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          handleBackspace();
+        });
+      }
+
+      const shiftBtn = document.getElementById('shift-btn');
+      if (shiftBtn) {
+        shiftBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+        shiftBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          toggleShift();
+        });
+      }
+
+      const nextBtn = document.getElementById('kb-next-btn');
+      if (nextBtn) {
+        nextBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+        nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          nextField();
+        });
+      }
+
+      const prevBtn = document.getElementById('kb-prev-btn');
+      if (prevBtn) {
+        prevBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          prevField();
+        });
+      }
+    }
 
     function setActiveField(id) {
       activeFieldId = id;
-      fields.forEach((f) => {
-        document.getElementById(f).classList.toggle('active', f === id);
+      allFields.forEach((f) => {
+        const el = document.getElementById(f);
+        if (el) el.classList.toggle('active', f === id);
       });
-      const currentVal = document.getElementById(id).value;
-      // Activar mayúscula automáticamente si el campo está vacío o termina en espacio
-      setShiftState(currentVal.length === 0 || currentVal.endsWith(' '));
+      const el = document.getElementById(id);
+      if (el) {
+        el.focus();
+        const currentVal = el.value || '';
+        setShiftState(currentVal.length === 0 || currentVal.endsWith(' '));
+      }
+      notifyUserActivity();
     }
 
     function toggleShift() {
       setShiftState(!isShift);
+      notifyUserActivity();
     }
 
     function setShiftState(state) {
       isShift = state;
       const shiftBtn = document.getElementById('shift-btn');
-      shiftBtn.classList.toggle('active', isShift);
+      if (shiftBtn) shiftBtn.classList.toggle('active', isShift);
       document.querySelectorAll('.key.letter').forEach((key) => {
         const ch = key.getAttribute('data-char');
         key.textContent = isShift ? ch.toUpperCase() : ch.toLowerCase();
@@ -642,15 +1838,21 @@
 
     function insertChar(char) {
       const input = document.getElementById(activeFieldId);
+      if (!input) return;
+
       let outChar = char;
       if (char.length === 1 && char !== ' ') {
         outChar = isShift ? char.toUpperCase() : char.toLowerCase();
       }
 
-      input.value += outChar;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const val = input.value;
+      input.value = val.substring(0, start) + outChar + val.substring(end);
+      input.selectionStart = input.selectionEnd = start + outChar.length;
+
       clearError();
 
-      // Si se escribió un espacio, activar mayúscula para la siguiente palabra
       if (outChar === ' ') {
         setShiftState(true);
       } else if (isShift) {
@@ -658,116 +1860,266 @@
       }
 
       updateLivePreview();
+      notifyUserActivity();
     }
 
     function handleBackspace() {
       const input = document.getElementById(activeFieldId);
-      if (input.value.length > 0) {
-        input.value = input.value.slice(0, -1);
-      }
+      if (!input) return;
+
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
       const val = input.value;
-      setShiftState(val.length === 0 || val.endsWith(' '));
+
+      if (start === end && start > 0) {
+        input.value = val.substring(0, start - 1) + val.substring(end);
+        input.selectionStart = input.selectionEnd = start - 1;
+      } else if (start !== end) {
+        input.value = val.substring(0, start) + val.substring(end);
+        input.selectionStart = input.selectionEnd = start;
+      }
+
+      const currentVal = input.value;
+      setShiftState(currentVal.length === 0 || currentVal.endsWith(' '));
       updateLivePreview();
+      notifyUserActivity();
     }
 
     function clearField(id) {
-      document.getElementById(id).value = '';
+      const el = document.getElementById(id);
+      if (el) el.value = '';
       setActiveField(id);
       updateLivePreview();
+      notifyUserActivity();
     }
 
     function nextField() {
-      const idx = fields.indexOf(activeFieldId);
-      const nextIdx = (idx + 1) % fields.length;
-      setActiveField(fields[nextIdx]);
+      const modalEl = document.getElementById('modal-asesor');
+      const modalOpen = modalEl && modalEl.style.display === 'flex';
+      const activeList = modalOpen ? asesorFields : contactFields;
+      const idx = activeList.indexOf(activeFieldId);
+      const nextIdx = (idx + 1) % activeList.length;
+      setActiveField(activeList[nextIdx]);
     }
 
     function prevField() {
-      const idx = fields.indexOf(activeFieldId);
-      const prevIdx = (idx - 1 + fields.length) % fields.length;
-      setActiveField(fields[prevIdx]);
+      const modalEl = document.getElementById('modal-asesor');
+      const modalOpen = modalEl && modalEl.style.display === 'flex';
+      const activeList = modalOpen ? asesorFields : contactFields;
+      const idx = activeList.indexOf(activeFieldId);
+      const prevIdx = (idx - 1 + activeList.length) % activeList.length;
+      setActiveField(activeList[prevIdx]);
     }
 
     function resetAll() {
-      fields.forEach((id) => {
-        document.getElementById(id).value = '';
+      contactFields.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
       });
       clearError();
       setActiveField('nombre');
       updateLivePreview();
+      notifyUserActivity();
     }
 
     function showError(msg) {
       const el = document.getElementById('status-msg');
-      el.style.color = 'var(--danger)';
-      el.textContent = msg;
+      if (el) {
+        el.style.color = 'var(--danger)';
+        el.textContent = msg;
+      }
     }
 
     function showSuccess(msg) {
       const el = document.getElementById('status-msg');
-      el.style.color = 'var(--accent)';
-      el.textContent = msg;
+      if (el) {
+        el.style.color = 'var(--success)';
+        el.textContent = msg;
+      }
     }
 
     function clearError() {
       const el = document.getElementById('status-msg');
-      el.textContent = '';
+      if (el) el.textContent = '';
     }
 
-    function buildWhatsAppUrl(nombre, apellido, empresa) {
-      const n = (nombre || 'NOMBRE').trim();
-      const a = (apellido || 'APELLIDO').trim();
-      const e = (empresa || 'EMPRESA').trim();
+    // =========================================================================
+    // 1. GENERACIÓN DE TEXTO WHATSAPP Y QR CONDICIONAL
+    // Si no hay datos de contacto, NO aparece "De:". Si hay 1 o 2, solo esos.
+    // =========================================================================
+    function getContactoSummary(nombre, apellido, empresa) {
+      const n = (nombre || '').trim();
+      const a = (apellido || '').trim();
+      const e = (empresa || '').trim();
 
-      const message =
-        `Para: Sebastian Barlasina, Director Comercial en Sidesys\n` +
-        `De: ${n} ${a}, ${e}`;
+      const nombreCompleto = [n, a].filter(Boolean).join(' ');
+      const partes = [];
+      if (nombreCompleto) partes.push(nombreCompleto);
+      if (e) partes.push(e);
+
+      return partes.join(', ');
+    }
+
+    function buildWhatsAppUrl(nombre, apellido, empresa, asesor) {
+      const asNom = (asesor && asesor.nombre) ? asesor.nombre.trim() : 'Sebastián Barlasina';
+      const asCar = (asesor && asesor.cargo) ? asesor.cargo.trim() : 'Director Comercial';
+      const asEmp = (asesor && asesor.empresa) ? asesor.empresa.trim() : 'Sidesys';
+
+      let message = `Para: ${asNom}, ${asCar} en ${asEmp}`;
+
+      const contactoText = getContactoSummary(nombre, apellido, empresa);
+      if (contactoText) {
+        message += `\nDe: ${contactoText}`;
+      }
 
       return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
     }
 
     function updateLivePreview() {
-      const nombre = document.getElementById('nombre').value.trim();
-      const apellido = document.getElementById('apellido').value.trim();
-      const empresa = document.getElementById('empresa').value.trim();
+      const nombre = (document.getElementById('nombre') ? document.getElementById('nombre').value : '').trim();
+      const apellido = (document.getElementById('apellido') ? document.getElementById('apellido').value : '').trim();
+      const empresa = (document.getElementById('empresa') ? document.getElementById('empresa').value : '').trim();
+      const asesor = getSelectedAsesor();
 
-      const url = buildWhatsAppUrl(nombre, apellido, empresa);
+      const url = buildWhatsAppUrl(nombre, apellido, empresa, asesor);
       const previewContainer = document.getElementById('qr-screen-preview');
-      previewContainer.innerHTML = '';
-
-      new QRCode(previewContainer, {
-        text: url,
-        width: 220,
-        height: 220,
-        colorDark: '#000000',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
-      });
+      if (previewContainer) {
+        previewContainer.innerHTML = '';
+        new QRCode(previewContainer, {
+          text: url,
+          width: 220,
+          height: 220,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
 
       const metaEl = document.getElementById('preview-meta-text');
-      if (nombre || apellido || empresa) {
-        metaEl.textContent = `De: ${nombre} ${apellido}${empresa ? ', ' + empresa : ''}`;
-      } else {
-        metaEl.textContent = 'Complete los datos para personalizar el QR';
+      if (metaEl) {
+        const asText = asesor ? `<strong>Para:</strong> ${escapeHtml(asesor.nombre)} (${escapeHtml(asesor.cargo)} - ${escapeHtml(asesor.empresa)})` : '';
+        const contactoText = getContactoSummary(nombre, apellido, empresa);
+        const contText = contactoText ? `<br><strong>De:</strong> ${escapeHtml(contactoText)}` : '';
+        metaEl.innerHTML = asText + contText;
       }
     }
 
+    // =========================================================================
+    // 1 & 3. CONTADOR DE INACTIVIDAD Y RETORNO ROBUSTO AL SISTEMA
+    // =========================================================================
+    const TOTAL_INACTIVITY_SECONDS = parseInt(localStorage.getItem('totem_inactivity_timeout'), 10) || 45;
+    let inactivityRemaining = TOTAL_INACTIVITY_SECONDS;
+    let inactivityTimerId = null;
+
+    function startInactivityTimer() {
+      if (inactivityTimerId) clearInterval(inactivityTimerId);
+      inactivityRemaining = TOTAL_INACTIVITY_SECONDS;
+      updateInactivityDisplay();
+
+      inactivityTimerId = setInterval(() => {
+        inactivityRemaining--;
+        updateInactivityDisplay();
+
+        if (inactivityRemaining <= 0) {
+          clearInterval(inactivityTimerId);
+          returnToSystem();
+        }
+      }, 1000);
+    }
+
+    function updateInactivityDisplay() {
+      const textEl = document.getElementById('inactivity-text');
+      if (textEl) {
+        textEl.textContent = `${Math.max(0, inactivityRemaining)}s`;
+      }
+      const progressEl = document.getElementById('timer-progress');
+      if (progressEl) {
+        const pct = Math.max(0, Math.min(100, (inactivityRemaining / TOTAL_INACTIVITY_SECONDS) * 100));
+        progressEl.style.strokeDashoffset = `${100 - pct}`;
+      }
+    }
+
+    function notifyUserActivity() {
+      inactivityRemaining = TOTAL_INACTIVITY_SECONDS;
+      updateInactivityDisplay();
+
+      // Notificar al tótem padre para reiniciar también su temporizador
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'totem-user-activity' }, '*');
+        }
+      } catch (e) { }
+    }
+
+    window.addEventListener('pointerdown', notifyUserActivity, { passive: true });
+    window.addEventListener('keydown', notifyUserActivity, { passive: true });
+    window.addEventListener('mousemove', notifyUserActivity, { passive: true });
+
+    // Retorno al sistema principal (Multi-estrategia para garantizar salida)
+    function returnToSystem() {
+      resetAll();
+
+      // 1. Acceso directo al DOM y controlador del padre si está en iframe
+      try {
+        if (window.parent && window.parent !== window) {
+          if (window.parent.totemApp && typeof window.parent.totemApp.closePrintModal === 'function') {
+            window.parent.totemApp.closePrintModal();
+            return;
+          }
+          const parentModal = window.parent.document.getElementById('modal-imprimir');
+          if (parentModal) {
+            parentModal.classList.remove('active');
+            parentModal.setAttribute('aria-hidden', 'true');
+            window.parent.document.body.classList.remove('modal-imprimir-open');
+            const iframe = window.parent.document.getElementById('iframe-imprimir');
+            if (iframe) iframe.src = 'about:blank';
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Acceso directo a window.parent no permitido, enviando postMessage:', err);
+      }
+
+      // 2. Enviar postMessage al padre
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'close-imprimir' }, '*');
+        }
+        if (window.top && window.top !== window) {
+          window.top.postMessage({ type: 'close-imprimir' }, '*');
+        }
+      } catch (err) { }
+
+      // 3. Ventana emergente
+      try {
+        if (window.opener) {
+          window.close();
+          return;
+        }
+      } catch (err) { }
+
+      // 4. Navegación directa si se ejecutó como página standalone
+      setTimeout(() => {
+        try {
+          if (window.parent === window) {
+            window.location.href = '../index.html';
+          }
+        } catch (e) { }
+      }, 150);
+    }
+
+    // =========================================================================
+    // IMPRESIÓN DEL TICKET FÍSICO 80MM
+    // =========================================================================
     let isPrinting = false;
 
     function handleAccept() {
       if (isPrinting) return;
 
-      const nombre = document.getElementById('nombre').value.trim();
-      const apellido = document.getElementById('apellido').value.trim();
-      const empresa = document.getElementById('empresa').value.trim();
-
-      if (!nombre || !apellido || !empresa) {
-        showError('⚠️ Por favor complete Nombre, Apellido y Empresa antes de imprimir.');
-        if (!nombre) setActiveField('nombre');
-        else if (!apellido) setActiveField('apellido');
-        else setActiveField('empresa');
-        return;
-      }
+      const nombre = (document.getElementById('nombre') ? document.getElementById('nombre').value : '').trim();
+      const apellido = (document.getElementById('apellido') ? document.getElementById('apellido').value : '').trim();
+      const empresa = (document.getElementById('empresa') ? document.getElementById('empresa').value : '').trim();
+      const asesor = getSelectedAsesor();
 
       clearError();
       isPrinting = true;
@@ -777,12 +2129,24 @@
         submitBtn.textContent = '⏳ Enviando a impresora...';
       }
 
-      // Actualizar textos del ticket de impresión
-      document.getElementById('print-sender-text').textContent = `${nombre} ${apellido}`;
-      document.getElementById('print-company-text').textContent = empresa;
+      if (asesor) {
+        document.getElementById('print-dest-name').textContent = asesor.nombre;
+        document.getElementById('print-dest-meta').textContent = `${asesor.cargo} - ${asesor.empresa}`;
+      } else {
+        document.getElementById('print-dest-name').textContent = 'Sidesys IT Solutions';
+        document.getElementById('print-dest-meta').textContent = '';
+      }
 
-      // Generar el QR y convertir el canvas a DataURL para garantizar que salga impreso siempre
-      const url = buildWhatsAppUrl(nombre, apellido, empresa);
+      const contactoText = getContactoSummary(nombre, apellido, empresa);
+      const senderSection = document.getElementById('print-section-sender');
+      if (contactoText) {
+        senderSection.style.display = 'block';
+        document.getElementById('print-sender-name').textContent = contactoText;
+      } else {
+        senderSection.style.display = 'none';
+      }
+
+      const url = buildWhatsAppUrl(nombre, apellido, empresa, asesor);
       const tempDiv = document.createElement('div');
       new QRCode(tempDiv, {
         text: url,
@@ -799,17 +2163,17 @@
       const triggerPrint = () => {
         setTimeout(() => {
           window.print();
-          showSuccess('✅ Ticket impreso. Listo para nuevo ingreso.');
+          showSuccess('✅ Ticket enviado a impresión. Retornando al sistema...');
 
           setTimeout(() => {
-            resetAll();
+            returnToSystem();
             if (submitBtn) {
               submitBtn.disabled = false;
               submitBtn.textContent = '🖨️ Aceptar e Imprimir Ticket';
             }
             isPrinting = false;
-          }, 2000);
-        }, 80);
+          }, 1400);
+        }, 100);
       };
 
       if (canvas) {
@@ -821,10 +2185,25 @@
       }
     }
 
-    // Inicializar al cargar
+    window.addEventListener('afterprint', () => {
+      if (isPrinting) {
+        showSuccess('✅ Ticket impreso. Retornando al sistema...');
+        setTimeout(() => {
+          returnToSystem();
+        }, 800);
+      }
+    });
+
+    // =========================================================================
+    // INICIALIZACIÓN GENERAL
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      initTechCanvasBackground();
+      initFields();
+      initVirtualKeyboard();
+      loadAsesores();
       setActiveField('nombre');
-      updateLivePreview();
+      startInactivityTimer();
     });
   </script>
 </body>

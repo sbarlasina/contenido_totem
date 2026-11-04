@@ -331,6 +331,9 @@ class TotemKioskApp {
 
     // Gestor de Administración Oculto (Long press de 2 segundos en el logo o clic en badge)
     this.setupAdminTrigger();
+
+    // Módulo de Impresión Directa de Tickets (pulsar cualquiera de las 2 burbujas de logos)
+    this.setupPrintModule();
   }
 
   /**
@@ -626,15 +629,16 @@ class TotemKioskApp {
 
   /**
    * Configura los objetos flotantes (logos y banner de pulsar) para que puedan ser arrastrados con el mouse o táctil
+   * y responde al toque/pulsación de los logotipos abriendo el módulo de impresión de ticket.
    */
   setupDraggableFloatingLogos() {
     const elements = [
-      { el: document.getElementById('floating-logo-sidesys'), canNavigateOnClick: false },
-      { el: document.getElementById('floating-logo-eflow'), canNavigateOnClick: false },
-      { el: document.getElementById('attract-touch-banner'), canNavigateOnClick: true }
+      { el: document.getElementById('floating-logo-sidesys'), canNavigateOnClick: false, openPrintOnClick: true },
+      { el: document.getElementById('floating-logo-eflow'), canNavigateOnClick: false, openPrintOnClick: true },
+      { el: document.getElementById('attract-touch-banner'), canNavigateOnClick: true, openPrintOnClick: false }
     ];
 
-    elements.forEach(({ el, canNavigateOnClick }) => {
+    elements.forEach(({ el, canNavigateOnClick, openPrintOnClick }) => {
       if (!el) return;
 
       let isDragging = false;
@@ -700,9 +704,13 @@ class TotemKioskApp {
           el.releasePointerCapture(e.pointerId);
         } catch (err) { }
 
-        // Si fue una pulsación/clic breve (sin arrastre) en el banner de pulsar:
-        if (canNavigateOnClick && movedDistance <= 6) {
-          this.navigateTo('screen-categories');
+        // Si fue una pulsación/clic breve (sin arrastre):
+        if (movedDistance <= 8) {
+          if (canNavigateOnClick) {
+            this.navigateTo('screen-categories');
+          } else if (openPrintOnClick) {
+            this.openPrintModal();
+          }
         }
       };
 
@@ -711,7 +719,107 @@ class TotemKioskApp {
       el.addEventListener('pointerup', onPointerUp);
       el.addEventListener('pointercancel', onPointerUp);
       el.addEventListener('dragstart', (e) => e.preventDefault());
+
+      // Soporte para teclado / accesibilidad
+      if (openPrintOnClick) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            this.openPrintModal();
+          }
+        });
+      }
     });
+  }
+
+  /**
+   * Configura el módulo de registro e impresión directa de tickets
+   */
+  setupPrintModule() {
+    const closeBtn = document.getElementById('modal-imprimir-close-btn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.closePrintModal();
+      });
+    }
+
+    // Escuchar mensajes provenientes del iframe de impresión
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'close-imprimir') {
+        this.closePrintModal();
+      } else if (e.data.type === 'totem-user-activity') {
+        this.handleUserActivity();
+      }
+    });
+
+    // Permitir cerrar con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('modal-imprimir');
+        if (modal && modal.classList.contains('active')) {
+          this.closePrintModal();
+        }
+      }
+    });
+  }
+
+  /**
+   * Abre la interfaz de impresión dentro del modal overlay del tótem
+   */
+  openPrintModal() {
+    const modal = document.getElementById('modal-imprimir');
+    const iframe = document.getElementById('iframe-imprimir');
+    if (!modal || !iframe) return;
+
+    console.log('[Totem] Abriendo módulo de impresión');
+    if (modal.classList.contains('active')) return;
+
+    // Pausar video attract si se estuviera reproduciendo
+    if (this.dom.video && !this.dom.video.paused) {
+      try { this.dom.video.pause(); } catch (e) { }
+    }
+
+    // Recargar iframe para garantizar campos limpios en cada ingreso
+    iframe.src = 'imprimir/index.html';
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-imprimir-open');
+
+    this.resetInactivityTimer();
+  }
+
+  /**
+   * Cierra el modal de impresión y retorna al sistema
+   */
+  closePrintModal() {
+    const modal = document.getElementById('modal-imprimir');
+    const iframe = document.getElementById('iframe-imprimir');
+    if (!modal) return;
+
+    console.log('[Totem] Cerrando módulo de impresión y retornando al sistema');
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-imprimir-open');
+
+    if (iframe) {
+      setTimeout(() => {
+        if (!modal.classList.contains('active')) {
+          iframe.src = 'about:blank';
+        }
+      }, 350);
+    }
+
+    // Reanudar video si estamos en pantalla attract
+    if (this.currentScreen === 'screen-attract') {
+      this.startAttractPlayback();
+    }
+
+    this.resetInactivityTimer();
   }
 
   /**
@@ -1113,12 +1221,16 @@ class TotemKioskApp {
    */
   startInactivityMonitoring() {
     this.inactivityInterval = setInterval(() => {
-      if (this.currentScreen !== 'screen-attract') {
+      const isPrintModalOpen = document.body.classList.contains('modal-imprimir-open');
+      if (this.currentScreen !== 'screen-attract' || isPrintModalOpen) {
         this.inactivitySecondsRemaining--;
         this.updateInactivityUI();
 
         if (this.inactivitySecondsRemaining <= 0) {
           console.log('[Totem] Tiempo de inactividad alcanzado. Volviendo a pantalla de inicio.');
+          if (isPrintModalOpen) {
+            this.closePrintModal();
+          }
           this.navigateTo('screen-attract');
         }
       }
@@ -1126,7 +1238,8 @@ class TotemKioskApp {
   }
 
   handleUserActivity() {
-    if (this.currentScreen !== 'screen-attract') {
+    const isPrintModalOpen = document.body.classList.contains('modal-imprimir-open');
+    if (this.currentScreen !== 'screen-attract' || isPrintModalOpen) {
       this.resetInactivityTimer();
     }
   }
