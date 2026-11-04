@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sidesys - Registro e Impresión de Ticket</title>
   <script src="qrcode.min.js"></script>
+  <script src="asesores.js"></script>
   <style>
     :root {
       --navy-dark: #071626;
@@ -435,6 +436,29 @@
       color: #ffffff;
       border-color: #00d2ff;
       box-shadow: 0 0 14px var(--sidesys-cyan-glow);
+      transform: translateY(-1px);
+    }
+
+    .btn-json-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-json-action:hover {
+      background: rgba(16, 185, 129, 0.3);
+      color: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
       transform: translateY(-1px);
     }
 
@@ -1182,6 +1206,28 @@
                 </svg>
                 <span>Nuevo Asesor</span>
               </button>
+              <button type="button" class="btn-json-action" id="btn-exportar-json" onclick="exportAsesoresJSON()"
+                title="Descargar archivo asesores.json actualizado para trasladar a otra PC">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Exportar JSON</span>
+              </button>
+              <button type="button" class="btn-json-action" id="btn-importar-json"
+                onclick="document.getElementById('input-import-json').click()"
+                title="Cargar asesores desde un archivo JSON">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Importar JSON</span>
+              </button>
+              <input type="file" id="input-import-json" accept=".json" style="display:none;" onchange="importAsesoresJSON(event)" />
             </div>
           </div>
 
@@ -1603,23 +1649,60 @@
     let asesores = [];
     let selectedAsesorId = null;
 
+    // =========================================================================
+    // FUENTE DE DATOS EXTERNA (asesores.json con fallback asesores.js)
+    // Permite que al copiar la carpeta del proyecto a otra PC los asesores se mantengan
+    // =========================================================================
+    async function fetchAsesoresDataSource() {
+      // 1. Intentar cargar desde asesores.json mediante fetch con bypass de caché
+      try {
+        const res = await fetch('asesores.json?t=' + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            return json;
+          }
+        }
+      } catch (err) {
+        console.info('[Asesores] fetch(asesores.json) no disponible (entorno file:///):', err);
+      }
+
+      // 2. Fallback de compatibilidad: window.ASESORES_DATA cargado desde asesores.js
+      if (Array.isArray(window.ASESORES_DATA) && window.ASESORES_DATA.length > 0) {
+        return window.ASESORES_DATA;
+      }
+
+      return DEFAULT_ASESORES;
+    }
+
     async function loadAsesores() {
       await AsesoresStorage.init();
 
-      // Purgado inicial solicitado: eliminar todos los asesores creados anteriormente y dejar 1 solo
-      const hasInitialClean = localStorage.getItem('totem_asesores_initial_cleanup_done');
-      if (!hasInitialClean) {
-        asesores = [...DEFAULT_ASESORES];
+      // Cargar la fuente de datos desde asesores.json (o asesores.js)
+      const sourceAsesores = await fetchAsesoresDataSource();
+      const sourceStr = JSON.stringify(sourceAsesores);
+      const lastSourceHash = localStorage.getItem('totem_asesores_source_hash');
+
+      // Si el archivo JSON cambió (por ejemplo al trasladar la carpeta con un nuevo asesores.json a otra PC),
+      // o si aún no hay registros guardados localmente, se prioriza el contenido del JSON
+      if (sourceStr !== lastSourceHash) {
+        asesores = sourceAsesores.map((a, idx) => ({
+          id: a.id || ('asesor-' + (idx + 1)),
+          nombre: a.nombre || '',
+          cargo: a.cargo || '',
+          empresa: a.empresa || 'Sidesys',
+          telefono: normalizeWhatsAppPhone(a.telefono || WHATSAPP_PHONE)
+        }));
         AsesoresStorage.saveAll(asesores);
-        selectedAsesorId = DEFAULT_ASESORES[0].id;
         try {
+          localStorage.setItem('totem_asesores_source_hash', sourceStr);
+          selectedAsesorId = asesores[0].id;
           localStorage.setItem('totem_selected_asesor', selectedAsesorId);
-          localStorage.setItem('totem_asesores_initial_cleanup_done', 'true');
         } catch (e) { }
       } else {
         asesores = await AsesoresStorage.getAll();
         if (!Array.isArray(asesores) || asesores.length === 0) {
-          asesores = [...DEFAULT_ASESORES];
+          asesores = sourceAsesores;
           AsesoresStorage.saveAll(asesores);
         } else {
           // Asegurar que asesores preexistentes tengan número de teléfono asignado
@@ -1645,6 +1728,60 @@
 
       renderAsesores();
       updateLivePreview();
+    }
+
+    // =========================================================================
+    // EXPORTACIÓN E IMPORTACIÓN DE asesores.json
+    // =========================================================================
+    function exportAsesoresJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(asesores, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "asesores.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showSuccess('✅ Archivo asesores.json descargado. Guárdalo dentro de la carpeta "imprimir" para trasladarlo a otra PC.');
+      setTimeout(clearError, 5000);
+      notifyUserActivity();
+    }
+
+    function importAsesoresJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            asesores = parsed.map((a, idx) => ({
+              id: a.id || ('asesor-' + Date.now() + '-' + idx),
+              nombre: a.nombre || 'Asesor',
+              cargo: a.cargo || '',
+              empresa: a.empresa || 'Sidesys',
+              telefono: normalizeWhatsAppPhone(a.telefono || WHATSAPP_PHONE)
+            }));
+            selectedAsesorId = asesores[0].id;
+            AsesoresStorage.saveAll(asesores);
+            try {
+              localStorage.setItem('totem_selected_asesor', selectedAsesorId);
+              localStorage.setItem('totem_asesores_source_hash', JSON.stringify(asesores));
+            } catch (err) { }
+            renderAsesores();
+            updateLivePreview();
+            showSuccess('✅ Se importaron ' + asesores.length + ' asesor(es) correctamente desde ' + file.name);
+            setTimeout(clearError, 4000);
+          } else {
+            showError('⚠️ El archivo JSON debe contener un arreglo de asesores.');
+          }
+        } catch (err) {
+          showError('⚠️ Error al leer el archivo JSON: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+      notifyUserActivity();
     }
 
     function getSelectedAsesor() {
@@ -1681,7 +1818,10 @@
         selectedAsesorId = asesores[0].id;
       }
       AsesoresStorage.saveAll(asesores);
-      try { localStorage.setItem('totem_selected_asesor', selectedAsesorId); } catch (e) { }
+      try {
+        localStorage.setItem('totem_selected_asesor', selectedAsesorId);
+        localStorage.setItem('totem_asesores_source_hash', JSON.stringify(asesores));
+      } catch (e) { }
       renderAsesores();
       updateLivePreview();
       notifyUserActivity();
@@ -1876,7 +2016,10 @@
       }
 
       AsesoresStorage.saveAll(asesores);
-      try { localStorage.setItem('totem_selected_asesor', selectedAsesorId); } catch (e) { }
+      try {
+        localStorage.setItem('totem_selected_asesor', selectedAsesorId);
+        localStorage.setItem('totem_asesores_source_hash', JSON.stringify(asesores));
+      } catch (e) { }
 
       renderAsesores();
       closeNuevoAsesorModal();

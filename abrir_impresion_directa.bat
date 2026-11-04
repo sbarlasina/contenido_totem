@@ -12,26 +12,26 @@ if not exist "%PROFILE_DIR%" mkdir "%PROFILE_DIR%"
 :: 1. Buscar Google Chrome (64 o 32 bits)
 if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" (
     echo Iniciando con Google Chrome...
-    start "" "%ProgramFiles%\Google\Chrome\Application\chrome.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --app="file:///%HTML_PATH:\=/%"
+    start "" "%ProgramFiles%\Google\Chrome\Application\chrome.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --allow-file-access-from-files --app="file:///%HTML_PATH:\=/%"
     exit /b
 )
 
 if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" (
     echo Iniciando con Google Chrome (x86)...
-    start "" "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --app="file:///%HTML_PATH:\=/%"
+    start "" "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --allow-file-access-from-files --app="file:///%HTML_PATH:\=/%"
     exit /b
 )
 
 :: 2. Buscar Microsoft Edge
 if exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" (
     echo Iniciando con Microsoft Edge...
-    start "" "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --app="file:///%HTML_PATH:\=/%"
+    start "" "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --allow-file-access-from-files --app="file:///%HTML_PATH:\=/%"
     exit /b
 )
 
 if exist "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" (
     echo Iniciando con Microsoft Edge (x64)...
-    start "" "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --app="file:///%HTML_PATH:\=/%"
+    start "" "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" --user-data-dir="%PROFILE_DIR%" --kiosk-printing --start-fullscreen --no-first-run --disable-features=Translate --allow-file-access-from-files --app="file:///%HTML_PATH:\=/%"
     exit /b
 )
 
