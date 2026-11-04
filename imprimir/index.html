@@ -343,125 +343,6 @@
       color: var(--sidesys-cyan);
     }
 
-    .panel-header-buttons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-borrar-asesor {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1.5px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-borrar-asesor:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.3);
-      color: #ffffff;
-      border-color: #ef4444;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
-      transform: translateY(-1px);
-    }
-
-    .btn-borrar-asesor:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      border-color: rgba(255, 255, 255, 0.1);
-      color: #64748b;
-      background: rgba(255, 255, 255, 0.04);
-      transform: none;
-      box-shadow: none;
-    }
-
-    .btn-editar-asesor {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-editar-asesor:hover:not(:disabled) {
-      background: rgba(245, 158, 11, 0.3);
-      color: #ffffff;
-      border-color: #f59e0b;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
-      transform: translateY(-1px);
-    }
-
-    .btn-editar-asesor:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      border-color: rgba(255, 255, 255, 0.1);
-      color: #64748b;
-      background: rgba(255, 255, 255, 0.04);
-      transform: none;
-      box-shadow: none;
-    }
-
-    .btn-nuevo-asesor {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(0, 168, 255, 0.15);
-      border: 1.5px solid rgba(0, 168, 255, 0.45);
-      color: #38bdf8;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-nuevo-asesor:hover {
-      background: rgba(0, 168, 255, 0.3);
-      color: #ffffff;
-      border-color: #00d2ff;
-      box-shadow: 0 0 14px var(--sidesys-cyan-glow);
-      transform: translateY(-1px);
-    }
-
-    .btn-json-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1.5px solid rgba(16, 185, 129, 0.45);
-      color: #34d399;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-json-action:hover {
-      background: rgba(16, 185, 129, 0.3);
-      color: #ffffff;
-      border-color: #10b981;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
-      transform: translateY(-1px);
-    }
-
     /* Contenedor compacto para tarjetas de asesores */
     .asesores-grid {
       display: grid;
@@ -582,29 +463,7 @@
       color: #030b14;
     }
 
-    .asesor-delete-btn {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      background: none;
-      border: none;
-      color: #64748b;
-      font-size: 0.75rem;
-      padding: 1px 4px;
-      cursor: pointer;
-      border-radius: 3px;
-      opacity: 0;
-      transition: all 0.15s ease;
-    }
 
-    .asesor-card:hover .asesor-delete-btn {
-      opacity: 1;
-    }
-
-    .asesor-delete-btn:hover {
-      background: var(--danger-bg);
-      color: #fca5a5;
-    }
 
     /* ================= SECCIÓN DATOS DE CONTACTO ================= */
     .form-row {
@@ -897,109 +756,7 @@
       border-bottom-color: #ef4444;
     }
 
-    /* ================= MODAL NUEVO ASESOR ================= */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 260px;
-      z-index: 1000;
-      background: rgba(3, 11, 20, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      overflow-y: auto;
-      animation: fadeInModal 0.2s ease-out;
-    }
 
-    @keyframes fadeInModal {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 580px;
-      max-height: 100%;
-      background: rgba(11, 37, 69, 0.96);
-      border: 1.5px solid var(--border-active);
-      border-radius: 12px;
-      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7), 0 0 30px var(--sidesys-cyan-glow);
-      padding: 12px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(0, 168, 255, 0.25);
-      padding-bottom: 6px;
-    }
-
-    .modal-header h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .modal-close-btn {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 1.25rem;
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .modal-close-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-    }
-
-    .modal-body {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .modal-fields-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 12px;
-    }
-
-    @media (max-width: 600px) {
-      .modal-fields-grid {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 2px;
-      border-top: 1px solid rgba(0, 168, 255, 0.15);
-      padding-top: 6px;
-    }
 
     /* ================= TICKET DE IMPRESIÓN (80MM) ================= */
     #print-ticket {
@@ -1177,58 +934,6 @@
               </svg>
               <span>Asesor</span>
             </div>
-            <div class="panel-header-buttons">
-              <button type="button" class="btn-borrar-asesor" id="btn-borrar-asesor" onclick="deleteSelectedAsesor()"
-                title="Eliminar el asesor actualmente marcado" disabled>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="3 6 5 6 21 6"></polyline>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                  <line x1="10" y1="11" x2="10" y2="17"></line>
-                  <line x1="14" y1="11" x2="14" y2="17"></line>
-                </svg>
-                <span>Borrar Asesor Marcado</span>
-              </button>
-              <button type="button" class="btn-editar-asesor" id="btn-editar-asesor" onclick="openEditarAsesorModal()"
-                title="Editar los datos del asesor actualmente marcado">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                </svg>
-                <span>Editar Asesor</span>
-              </button>
-              <button type="button" class="btn-nuevo-asesor" onclick="openNuevoAsesorModal()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-                <span>Nuevo Asesor</span>
-              </button>
-              <button type="button" class="btn-json-action" id="btn-exportar-json" onclick="exportAsesoresJSON()"
-                title="Descargar archivo asesores.json actualizado para trasladar a otra PC">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span>Exportar JSON</span>
-              </button>
-              <button type="button" class="btn-json-action" id="btn-importar-json"
-                onclick="document.getElementById('input-import-json').click()"
-                title="Cargar asesores desde un archivo JSON">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="17 8 12 3 7 8"></polyline>
-                  <line x1="12" y1="3" x2="12" y2="15"></line>
-                </svg>
-                <span>Importar JSON</span>
-              </button>
-              <input type="file" id="input-import-json" accept=".json" style="display:none;" onchange="importAsesoresJSON(event)" />
-            </div>
           </div>
 
           <div class="asesores-grid" id="asesores-container">
@@ -1305,74 +1010,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL NUEVO ASESOR ================= -->
-    <div id="modal-asesor" class="modal-overlay" style="display: none;" onclick="if (event.target === this) closeNuevoAsesorModal()">
-      <div class="modal-box">
-        <div class="modal-header">
-          <h3>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" style="color: var(--sidesys-cyan);">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="8.5" cy="7" r="4"></circle>
-              <line x1="20" y1="8" x2="20" y2="14"></line>
-              <line x1="23" y1="11" x2="17" y2="11"></line>
-            </svg>
-            <span id="modal-asesor-title">Nuevo Asesor</span>
-          </h3>
-          <button type="button" class="modal-close-btn" onclick="closeNuevoAsesorModal()">✕</button>
-        </div>
 
-        <div class="modal-body">
-          <div class="modal-fields-grid">
-            <div class="input-group">
-              <label for="nuevo-asesor-nombre">Nombre y Apellido</label>
-              <div class="input-wrapper">
-                <input type="text" id="nuevo-asesor-nombre" class="input-field" placeholder="Ej. Sebastián Barlasina"
-                  autocomplete="off" />
-                <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-nombre')">✕</button>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="nuevo-asesor-cargo">Cargo</label>
-              <div class="input-wrapper">
-                <input type="text" id="nuevo-asesor-cargo" class="input-field" placeholder="Ej. Director Comercial"
-                  autocomplete="off" />
-                <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-cargo')">✕</button>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="nuevo-asesor-empresa">Empresa</label>
-              <div class="input-wrapper">
-                <input type="text" id="nuevo-asesor-empresa" class="input-field" placeholder="Ej. Sidesys"
-                  autocomplete="off" />
-                <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-empresa')">✕</button>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="nuevo-asesor-telefono">Teléfono WhatsApp</label>
-              <div class="input-wrapper">
-                <input type="text" id="nuevo-asesor-telefono" class="input-field" placeholder="Ej. 5491135888500 o 1135888500"
-                  autocomplete="off" />
-                <button type="button" class="clear-field-btn" onclick="clearField('nuevo-asesor-telefono')">✕</button>
-              </div>
-            </div>
-          </div>
-
-          <p id="asesor-status-msg" class="status-msg"></p>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-reset" onclick="closeNuevoAsesorModal()">Cancelar</button>
-          <button type="button" class="btn btn-submit" id="btn-modal-save" style="flex: initial; padding: 7px 20px;"
-            onclick="saveAsesor()">
-            Guardar Asesor
-          </button>
-        </div>
-      </div>
-    </div>
 
     <!-- ================= TECLADO VIRTUAL ALFANUMÉRICO ================= -->
     <div class="keyboard-card" id="virtual-keyboard">
@@ -1537,13 +1175,8 @@
     }
 
     // =========================================================================
-    // 4. BASE DE DATOS LOCAL PARA ASESORES (IndexedDB + localStorage sincrónico)
-    // Sin instalación en la PC, 100% permanente al cerrar o reiniciar la app
+    // 4. FUENTE DE DATOS DE ASESORES (Lectura directa desde asesores.json / asesores.js)
     // =========================================================================
-    const DB_NAME = 'SidesysImpresionDB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'asesores';
-
     const DEFAULT_ASESORES = [
       {
         id: 'asesor-default-1',
@@ -1553,98 +1186,6 @@
         telefono: '5491135888500'
       }
     ];
-
-    const AsesoresStorage = {
-      db: null,
-
-      init() {
-        return new Promise((resolve) => {
-          if (!window.indexedDB) {
-            console.warn('[AsesoresDB] IndexedDB no soportado, usando fallback localStorage');
-            resolve(null);
-            return;
-          }
-          try {
-            const request = window.indexedDB.open(DB_NAME, DB_VERSION);
-            request.onupgradeneeded = (e) => {
-              const db = e.target.result;
-              if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-              }
-            };
-            request.onsuccess = (e) => {
-              this.db = e.target.result;
-              resolve(this.db);
-            };
-            request.onerror = (e) => {
-              console.warn('[AsesoresDB] Error abriendo IndexedDB:', e);
-              resolve(null);
-            };
-          } catch (err) {
-            console.warn('[AsesoresDB] Excepción en init:', err);
-            resolve(null);
-          }
-        });
-      },
-
-      async getAll() {
-        if (!this.db) {
-          return this.getFromLocalStorage();
-        }
-        return new Promise((resolve) => {
-          try {
-            const tx = this.db.transaction(STORE_NAME, 'readonly');
-            const store = tx.objectStore(STORE_NAME);
-            const req = store.getAll();
-            req.onsuccess = () => {
-              if (Array.isArray(req.result) && req.result.length > 0) {
-                // Sincronizar hacia localStorage
-                this.saveToLocalStorage(req.result);
-                resolve(req.result);
-              } else {
-                // Si la base de datos está vacía, recuperar de localStorage o por defecto
-                const fallback = this.getFromLocalStorage();
-                this.saveAll(fallback);
-                resolve(fallback);
-              }
-            };
-            req.onerror = () => resolve(this.getFromLocalStorage());
-          } catch (e) {
-            resolve(this.getFromLocalStorage());
-          }
-        });
-      },
-
-      saveAll(items) {
-        this.saveToLocalStorage(items);
-        if (!this.db) return;
-        try {
-          const tx = this.db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          store.clear();
-          items.forEach(item => store.put(item));
-        } catch (e) {
-          console.warn('[AsesoresDB] Error en saveAll:', e);
-        }
-      },
-
-      getFromLocalStorage() {
-        try {
-          const s = localStorage.getItem('totem_asesores');
-          if (s) {
-            const parsed = JSON.parse(s);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-          }
-        } catch (e) { }
-        return [...DEFAULT_ASESORES];
-      },
-
-      saveToLocalStorage(items) {
-        try {
-          localStorage.setItem('totem_asesores', JSON.stringify(items));
-        } catch (e) { }
-      }
-    };
 
     let asesores = [];
     let selectedAsesorId = null;
@@ -1676,112 +1217,26 @@
     }
 
     async function loadAsesores() {
-      await AsesoresStorage.init();
-
-      // Cargar la fuente de datos desde asesores.json (o asesores.js)
+      // Cargar la fuente de datos directamente desde asesores.json (o asesores.js)
       const sourceAsesores = await fetchAsesoresDataSource();
-      const sourceStr = JSON.stringify(sourceAsesores);
-      const lastSourceHash = localStorage.getItem('totem_asesores_source_hash');
+      asesores = sourceAsesores.map((a, idx) => ({
+        id: a.id || ('asesor-' + (idx + 1)),
+        nombre: a.nombre || '',
+        cargo: a.cargo || '',
+        empresa: a.empresa || 'Sidesys',
+        telefono: normalizeWhatsAppPhone(a.telefono || WHATSAPP_PHONE)
+      }));
 
-      // Si el archivo JSON cambió (por ejemplo al trasladar la carpeta con un nuevo asesores.json a otra PC),
-      // o si aún no hay registros guardados localmente, se prioriza el contenido del JSON
-      if (sourceStr !== lastSourceHash) {
-        asesores = sourceAsesores.map((a, idx) => ({
-          id: a.id || ('asesor-' + (idx + 1)),
-          nombre: a.nombre || '',
-          cargo: a.cargo || '',
-          empresa: a.empresa || 'Sidesys',
-          telefono: normalizeWhatsAppPhone(a.telefono || WHATSAPP_PHONE)
-        }));
-        AsesoresStorage.saveAll(asesores);
-        try {
-          localStorage.setItem('totem_asesores_source_hash', sourceStr);
-          selectedAsesorId = asesores[0].id;
-          localStorage.setItem('totem_selected_asesor', selectedAsesorId);
-        } catch (e) { }
-      } else {
-        asesores = await AsesoresStorage.getAll();
-        if (!Array.isArray(asesores) || asesores.length === 0) {
-          asesores = sourceAsesores;
-          AsesoresStorage.saveAll(asesores);
-        } else {
-          // Asegurar que asesores preexistentes tengan número de teléfono asignado
-          let needsSave = false;
-          asesores.forEach(a => {
-            if (!a.telefono) {
-              a.telefono = WHATSAPP_PHONE;
-              needsSave = true;
-            }
-          });
-          if (needsSave) {
-            AsesoresStorage.saveAll(asesores);
-          }
-        }
-
-        const savedSelected = localStorage.getItem('totem_selected_asesor');
-        if (savedSelected && asesores.some(a => a.id === savedSelected)) {
-          selectedAsesorId = savedSelected;
-        } else {
-          selectedAsesorId = asesores[0].id;
-        }
+      // Seleccionar el primer asesor por defecto o el recordado si aún existe
+      const savedSelected = localStorage.getItem('totem_selected_asesor');
+      if (savedSelected && asesores.some(a => a.id === savedSelected)) {
+        selectedAsesorId = savedSelected;
+      } else if (asesores.length > 0) {
+        selectedAsesorId = asesores[0].id;
       }
 
       renderAsesores();
       updateLivePreview();
-    }
-
-    // =========================================================================
-    // EXPORTACIÓN E IMPORTACIÓN DE asesores.json
-    // =========================================================================
-    function exportAsesoresJSON() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(asesores, null, 2));
-      const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", "asesores.json");
-      document.body.appendChild(downloadAnchor);
-      downloadAnchor.click();
-      downloadAnchor.remove();
-      showSuccess('✅ Archivo asesores.json descargado. Guárdalo dentro de la carpeta "imprimir" para trasladarlo a otra PC.');
-      setTimeout(clearError, 5000);
-      notifyUserActivity();
-    }
-
-    function importAsesoresJSON(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            asesores = parsed.map((a, idx) => ({
-              id: a.id || ('asesor-' + Date.now() + '-' + idx),
-              nombre: a.nombre || 'Asesor',
-              cargo: a.cargo || '',
-              empresa: a.empresa || 'Sidesys',
-              telefono: normalizeWhatsAppPhone(a.telefono || WHATSAPP_PHONE)
-            }));
-            selectedAsesorId = asesores[0].id;
-            AsesoresStorage.saveAll(asesores);
-            try {
-              localStorage.setItem('totem_selected_asesor', selectedAsesorId);
-              localStorage.setItem('totem_asesores_source_hash', JSON.stringify(asesores));
-            } catch (err) { }
-            renderAsesores();
-            updateLivePreview();
-            showSuccess('✅ Se importaron ' + asesores.length + ' asesor(es) correctamente desde ' + file.name);
-            setTimeout(clearError, 4000);
-          } else {
-            showError('⚠️ El archivo JSON debe contener un arreglo de asesores.');
-          }
-        } catch (err) {
-          showError('⚠️ Error al leer el archivo JSON: ' + err.message);
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-      notifyUserActivity();
     }
 
     function getSelectedAsesor() {
@@ -1791,37 +1246,6 @@
     function selectAsesor(id) {
       selectedAsesorId = id;
       try { localStorage.setItem('totem_selected_asesor', id); } catch (e) { }
-      renderAsesores();
-      updateLivePreview();
-      notifyUserActivity();
-    }
-
-    function deleteSelectedAsesor() {
-      if (asesores.length <= 1) {
-        alert('Debe mantenerse al menos un asesor registrado.');
-        return;
-      }
-      if (!selectedAsesorId) {
-        selectedAsesorId = asesores[0].id;
-      }
-      deleteAsesor(selectedAsesorId);
-    }
-
-    function deleteAsesor(id, e) {
-      if (e) e.stopPropagation();
-      if (asesores.length <= 1) {
-        alert('Debe mantenerse al menos un asesor registrado.');
-        return;
-      }
-      asesores = asesores.filter(a => a.id !== id);
-      if (selectedAsesorId === id) {
-        selectedAsesorId = asesores[0].id;
-      }
-      AsesoresStorage.saveAll(asesores);
-      try {
-        localStorage.setItem('totem_selected_asesor', selectedAsesorId);
-        localStorage.setItem('totem_asesores_source_hash', JSON.stringify(asesores));
-      } catch (e) { }
       renderAsesores();
       updateLivePreview();
       notifyUserActivity();
@@ -1869,32 +1293,10 @@
           <div class="asesor-check">
             ${isSelected ? '✓' : ''}
           </div>
-          ${asesores.length > 1 ? `<button type="button" class="asesor-delete-btn" title="Eliminar Asesor" onclick="deleteAsesor('${asesor.id}', event)">✕</button>` : ''}
         `;
 
         container.appendChild(card);
       });
-
-      // Actualizar estado dinámico del botón "Borrar Asesor Marcado"
-      const btnBorrar = document.getElementById('btn-borrar-asesor');
-      if (btnBorrar) {
-        if (asesores.length <= 1) {
-          btnBorrar.disabled = true;
-          btnBorrar.title = 'No se puede eliminar: debe mantenerse al menos un asesor registrado';
-        } else {
-          btnBorrar.disabled = false;
-          const current = getSelectedAsesor();
-          btnBorrar.title = current ? `Eliminar al asesor marcado: ${current.nombre}` : 'Eliminar al asesor marcado';
-        }
-      }
-
-      // Actualizar estado dinámico del botón "Editar Asesor"
-      const btnEditar = document.getElementById('btn-editar-asesor');
-      if (btnEditar) {
-        const current = getSelectedAsesor();
-        btnEditar.disabled = !current;
-        btnEditar.title = current ? `Editar datos de: ${current.nombre}` : 'Editar asesor marcado';
-      }
 
       const selectedCard = container.querySelector('.asesor-card.selected');
       if (selectedCard) {
@@ -1902,69 +1304,6 @@
           selectedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) { }
       }
-    }
-
-    // Calcula y ajusta el límite inferior del modal para que NUNCA sea tapado por el teclado
-    function adjustModalPosition() {
-      const modal = document.getElementById('modal-asesor');
-      const kb = document.getElementById('virtual-keyboard');
-      if (!modal || !kb) return;
-      const kbRect = kb.getBoundingClientRect();
-      const bottomSpace = Math.max(220, Math.round(window.innerHeight - kbRect.top + 8));
-      modal.style.bottom = `${bottomSpace}px`;
-    }
-    window.addEventListener('resize', adjustModalPosition);
-    window.addEventListener('orientationchange', adjustModalPosition);
-
-    let editingAsesorId = null;
-
-    function openNuevoAsesorModal() {
-      const modal = document.getElementById('modal-asesor');
-      if (!modal) return;
-      editingAsesorId = null;
-      const titleEl = document.getElementById('modal-asesor-title');
-      const saveBtn = document.getElementById('btn-modal-save');
-      if (titleEl) titleEl.textContent = 'Nuevo Asesor';
-      if (saveBtn) saveBtn.textContent = 'Guardar Asesor';
-      document.getElementById('nuevo-asesor-nombre').value = '';
-      document.getElementById('nuevo-asesor-cargo').value = '';
-      document.getElementById('nuevo-asesor-empresa').value = '';
-      document.getElementById('nuevo-asesor-telefono').value = '';
-      document.getElementById('asesor-status-msg').textContent = '';
-      adjustModalPosition();
-      modal.style.display = 'flex';
-      setActiveField('nuevo-asesor-nombre');
-      notifyUserActivity();
-    }
-
-    function openEditarAsesorModal() {
-      const modal = document.getElementById('modal-asesor');
-      if (!modal) return;
-      const current = getSelectedAsesor();
-      if (!current) return;
-      editingAsesorId = current.id;
-      const titleEl = document.getElementById('modal-asesor-title');
-      const saveBtn = document.getElementById('btn-modal-save');
-      if (titleEl) titleEl.textContent = 'Editar Asesor';
-      if (saveBtn) saveBtn.textContent = 'Guardar Cambios';
-      document.getElementById('nuevo-asesor-nombre').value = current.nombre || '';
-      document.getElementById('nuevo-asesor-cargo').value = current.cargo || '';
-      document.getElementById('nuevo-asesor-empresa').value = current.empresa || '';
-      document.getElementById('nuevo-asesor-telefono').value = current.telefono || '';
-      document.getElementById('asesor-status-msg').textContent = '';
-      adjustModalPosition();
-      modal.style.display = 'flex';
-      setActiveField('nuevo-asesor-nombre');
-      notifyUserActivity();
-    }
-
-    function closeNuevoAsesorModal() {
-      const modal = document.getElementById('modal-asesor');
-      if (!modal) return;
-      editingAsesorId = null;
-      modal.style.display = 'none';
-      setActiveField('nombre');
-      notifyUserActivity();
     }
 
     function normalizeWhatsAppPhone(rawPhone) {
@@ -1980,67 +1319,16 @@
       return digits;
     }
 
-    function saveAsesor() {
-      const nombre = document.getElementById('nuevo-asesor-nombre').value.trim();
-      const cargo = document.getElementById('nuevo-asesor-cargo').value.trim();
-      const empresa = document.getElementById('nuevo-asesor-empresa').value.trim();
-      const telefonoRaw = document.getElementById('nuevo-asesor-telefono').value.trim();
-      const msgEl = document.getElementById('asesor-status-msg');
-
-      if (!nombre || !cargo || !empresa || !telefonoRaw) {
-        msgEl.textContent = '⚠️ Complete Nombre, Cargo, Empresa y Teléfono.';
-        return;
-      }
-
-      const cleanDigits = telefonoRaw.replace(/\D/g, '');
-      if (cleanDigits.length < 6) {
-        msgEl.textContent = '⚠️ Ingrese un teléfono válido para WhatsApp.';
-        return;
-      }
-
-      const telefono = normalizeWhatsAppPhone(telefonoRaw);
-
-      if (editingAsesorId) {
-        const idx = asesores.findIndex(a => a.id === editingAsesorId);
-        if (idx !== -1) {
-          asesores[idx].nombre = nombre;
-          asesores[idx].cargo = cargo;
-          asesores[idx].empresa = empresa;
-          asesores[idx].telefono = telefono;
-        }
-      } else {
-        const newId = 'asesor-' + Date.now();
-        const nuevo = { id: newId, nombre, cargo, empresa, telefono };
-        asesores.push(nuevo);
-        selectedAsesorId = newId;
-      }
-
-      AsesoresStorage.saveAll(asesores);
-      try {
-        localStorage.setItem('totem_selected_asesor', selectedAsesorId);
-        localStorage.setItem('totem_asesores_source_hash', JSON.stringify(asesores));
-      } catch (e) { }
-
-      renderAsesores();
-      closeNuevoAsesorModal();
-      updateLivePreview();
-      notifyUserActivity();
-    }
-    const saveNuevoAsesor = saveAsesor;
-
     // =========================================================================
     // 5. TECLADO VIRTUAL ALFANUMÉRICO Y GESTIÓN DE CAMPOS
     // =========================================================================
     const contactFields = ['nombre', 'apellido', 'empresa'];
-    const asesorFields = ['nuevo-asesor-nombre', 'nuevo-asesor-cargo', 'nuevo-asesor-empresa', 'nuevo-asesor-telefono'];
-    const allFields = [...contactFields, ...asesorFields];
-
     let activeFieldId = 'nombre';
     let isShift = true;
     const WHATSAPP_PHONE = '5491135888500';
 
     function initFields() {
-      allFields.forEach((id) => {
+      contactFields.forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('focus', () => setActiveField(id));
@@ -2048,26 +1336,15 @@
         el.addEventListener('pointerdown', () => setActiveField(id));
         el.addEventListener('input', () => {
           clearError();
-          const asesorMsg = document.getElementById('asesor-status-msg');
-          if (asesorMsg) asesorMsg.textContent = '';
           updateLivePreview();
           notifyUserActivity();
         });
         el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            if (id === 'nuevo-asesor-nombre') setActiveField('nuevo-asesor-cargo');
-            else if (id === 'nuevo-asesor-cargo') setActiveField('nuevo-asesor-empresa');
-            else if (id === 'nuevo-asesor-empresa') setActiveField('nuevo-asesor-telefono');
-            else if (id === 'nuevo-asesor-telefono') saveAsesor();
-            else if (id === 'nombre') setActiveField('apellido');
+            if (id === 'nombre') setActiveField('apellido');
             else if (id === 'apellido') setActiveField('empresa');
             else if (id === 'empresa') handleAccept();
-          } else if (e.key === 'Escape') {
-            const modalEl = document.getElementById('modal-asesor');
-            if (modalEl && modalEl.style.display === 'flex') {
-              closeNuevoAsesorModal();
-            }
           }
         });
       });
@@ -2124,7 +1401,7 @@
 
     function setActiveField(id) {
       activeFieldId = id;
-      allFields.forEach((f) => {
+      contactFields.forEach((f) => {
         const el = document.getElementById(f);
         if (el) el.classList.toggle('active', f === id);
       });
@@ -2136,9 +1413,7 @@
       }
       const nextBtn = document.getElementById('kb-next-btn');
       if (nextBtn) {
-        if (id === 'nuevo-asesor-telefono') {
-          nextBtn.textContent = editingAsesorId ? 'Guardar Cambios ✔' : 'Guardar ✔';
-        } else if (id === 'empresa') {
+        if (id === 'empresa') {
           nextBtn.textContent = 'Imprimir 🖨️';
         } else {
           nextBtn.textContent = 'Siguiente ➔';
@@ -2220,29 +1495,19 @@
     }
 
     function nextField() {
-      const modalEl = document.getElementById('modal-asesor');
-      const modalOpen = modalEl && modalEl.style.display === 'flex';
-      if (modalOpen && activeFieldId === 'nuevo-asesor-telefono') {
-        saveAsesor();
-        return;
-      }
-      if (!modalOpen && activeFieldId === 'empresa') {
+      if (activeFieldId === 'empresa') {
         handleAccept();
         return;
       }
-      const activeList = modalOpen ? asesorFields : contactFields;
-      const idx = activeList.indexOf(activeFieldId);
-      const nextIdx = (idx + 1) % activeList.length;
-      setActiveField(activeList[nextIdx]);
+      const idx = contactFields.indexOf(activeFieldId);
+      const nextIdx = (idx + 1) % contactFields.length;
+      setActiveField(contactFields[nextIdx]);
     }
 
     function prevField() {
-      const modalEl = document.getElementById('modal-asesor');
-      const modalOpen = modalEl && modalEl.style.display === 'flex';
-      const activeList = modalOpen ? asesorFields : contactFields;
-      const idx = activeList.indexOf(activeFieldId);
-      const prevIdx = (idx - 1 + activeList.length) % activeList.length;
-      setActiveField(activeList[prevIdx]);
+      const idx = contactFields.indexOf(activeFieldId);
+      const prevIdx = (idx - 1 + contactFields.length) % contactFields.length;
+      setActiveField(contactFields[prevIdx]);
     }
 
     function resetAll() {

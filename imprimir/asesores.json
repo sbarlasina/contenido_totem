@@ -5,5 +5,33 @@
     "cargo": "Director Comercial",
     "empresa": "Sidesys",
     "telefono": "5491135888500"
+  },
+  {
+    "id": "asesor-default-2",
+    "nombre": "Mariano De Micheli",
+    "cargo": "Jefe de Compras Latam",
+    "empresa": "Sidesys",
+    "telefono": "5491131924155"
+  },
+  {
+    "id": "asesor-default-3",
+    "nombre": "Fernando De Micheli",
+    "cargo": "CEO",
+    "empresa": "Sidesys",
+    "telefono": "5491144191280"
+  },
+  {
+    "id": "asesor-default-4",
+    "nombre": "Manuel De Micheli",
+    "cargo": "Country Manager",
+    "empresa": "Sidesys",
+    "telefono": "5491135587028"
+  },
+  {
+    "id": "asesor-default-5",
+    "nombre": "Lina Pulgarin",
+    "cargo": "Planificación y Gestión Comercial",
+    "empresa": "Sidesys",
+    "telefono": "5491136908800"
   }
 ]
