@@ -9,6 +9,11 @@ set "PROFILE_DIR=%TEMP%\sidesys_kiosk_printer_data"
 :: Asegurar que exista la carpeta temporal para la sesión independiente
 if not exist "%PROFILE_DIR%" mkdir "%PROFILE_DIR%"
 
+:: Iniciar micro-servidor local de guardado de asesores en segundo plano (oculto)
+if exist "%~dp0servidor_local.ps1" (
+    start /b "" powershell -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File "%~dp0servidor_local.ps1"
+)
+
 :: 1. Buscar Google Chrome (64 o 32 bits)
 if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" (
     echo Iniciando con Google Chrome...

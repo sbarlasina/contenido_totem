@@ -432,7 +432,7 @@ body {
   bottom: auto;
   z-index: 120 !important;
   pointer-events: auto;
-  display: flex;
+  display: none; /* Oculto temporalmente (antes: flex) */
   flex-direction: column;
   align-items: center;
   width: max-content;
@@ -619,7 +619,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(80px, 11vh, 120px) clamp(24px, 4vw, 64px) clamp(20px, 3vh, 36px);
+  padding: clamp(20px, 3vh, 36px) clamp(24px, 4vw, 64px) clamp(20px, 3vh, 36px);
   max-width: 1600px;
   width: 100%;
   margin: 0 auto;
@@ -728,17 +728,19 @@ body {
 }
 
 /* ==========================================================================
-   BARRA INFERIOR DE NAVEGACIÓN Y TIMEOUT (Bottom Control Bar)
+   BARRA SUPERIOR DE NAVEGACIÓN (Movida de pie de página a cabecera)
    ========================================================================== */
 .totem-footer-bar {
+  order: -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 14px clamp(20px, 4vw, 60px);
-  background: rgba(6, 22, 40, 0.75);
+  background: rgba(6, 22, 40, 0.30);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(0, 168, 255, 0.25);
+  border-top: none;
+  border-bottom: 1px solid rgba(0, 168, 255, 0.25);
   flex-shrink: 0;
   gap: 16px;
   position: relative;
@@ -4200,10 +4202,1198 @@ body {
   display: block;
 }
 
-/* Ocultar las burbujas flotantes cuando el modal de impresión está abierto */
-body.modal-imprimir-open .floating-logo-card {
+/* Ocultar las burbujas flotantes cuando el modal de impresión está abierto
+   o en cualquier pantalla distinta a la pantalla de espera */
+body.modal-imprimir-open .floating-logo-card,
+#totem-app:not(.mode-attract) .floating-logo-card {
+  display: none !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  transform: scale(0.8) !important;
-  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+/* ==========================================================================
+   HUB PRINCIPAL COMERCIAL (#screen-hub)
+   Diseño de 2 Tarjetas (La Empresa | Productos) estilo Hardware/Software
+   ========================================================================== */
+#screen-hub {
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hub-visual-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, #061527 0%, #0b2342 52%, #071930 100%);
+  border: 2px solid rgba(0, 168, 255, 0.42);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7), 0 0 34px rgba(0, 168, 255, 0.24);
+  overflow: hidden;
+  user-select: none;
+}
+
+.hub-card-bg-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hub-glow-company {
+  background:
+    radial-gradient(circle at 78% 48%, rgba(0, 168, 255, 0.34) 0%, rgba(0, 119, 230, 0.12) 42%, transparent 72%),
+    linear-gradient(90deg, rgba(4, 13, 26, 0.92) 0%, rgba(7, 24, 46, 0.78) 54%, rgba(9, 34, 66, 0.45) 100%);
+}
+
+.hub-glow-products {
+  background:
+    radial-gradient(circle at 76% 52%, rgba(0, 210, 255, 0.36) 0%, rgba(0, 119, 230, 0.14) 44%, transparent 72%),
+    linear-gradient(90deg, rgba(4, 13, 26, 0.92) 0%, rgba(7, 24, 46, 0.78) 54%, rgba(9, 34, 66, 0.45) 100%);
+}
+
+.hub-card-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(0, 168, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 168, 255, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 75% 50%, black 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 75% 50%, black 15%, transparent 80%);
+}
+
+/* Fondo de líneas punteadas y partículas sutiles en tarjeta Productos */
+.hub-products-bg-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hub-products-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hub-bg-dash-line {
+  fill: none;
+  stroke: rgba(0, 210, 255, 0.24);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 6;
+}
+
+.hub-bg-dash-line.line-c {
+  stroke: rgba(56, 189, 248, 0.18);
+  stroke-width: 1.2;
+}
+
+.hub-bg-orbit-dot {
+  fill: rgba(224, 242, 254, 0.88);
+}
+
+.hub-bg-orbit-dot.dot-secondary {
+  fill: rgba(186, 230, 253, 0.78);
+}
+
+.hub-bg-orbit-dot.dot-tertiary {
+  fill: rgba(125, 211, 252, 0.68);
+}
+
+.hub-card-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(20px, 2.6vw, 36px) clamp(22px, 2.8vw, 40px);
+  gap: clamp(12px, 1.5vw, 24px);
+}
+
+.hub-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  z-index: 4;
+}
+
+.hub-visual-card .hub-card-copy {
+  transform: translateY(clamp(-34px, -2.6vh, -18px));
+}
+
+.hub-card-brand-raw {
+  display: inline-flex;
+  align-items: center;
+  height: clamp(53px, 7.15vh, 83px);
+  max-width: 100%;
+  margin-bottom: clamp(12px, 1.8vh, 22px);
+}
+
+.hub-card-brand-logo-white {
+  max-height: 100%;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.65));
+}
+
+.hub-card-brand-logo-white.logo-eflow-white-hub {
+  height: auto;
+  max-height: 92%;
+}
+
+.hub-card-brand {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(0, 168, 255, 0.28);
+  border: 1px solid rgba(0, 168, 255, 0.45);
+}
+
+.hub-card-brand-logo {
+  height: clamp(22px, 2.8vh, 32px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.hub-card-brand-logo.logo-eflow-hub {
+  height: clamp(18px, 2.3vh, 26px);
+}
+
+.hub-card-title {
+  color: #ffffff;
+  font-size: clamp(2rem, 3.3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px 0;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.75), 0 0 24px rgba(0, 168, 255, 0.35);
+}
+
+.hub-card-subtitle {
+  color: #e2e8f0;
+  font-size: clamp(0.72rem, 0.92vw, 0.96rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 clamp(12px, 1.8vh, 22px) 0;
+  opacity: 0.92;
+}
+
+.hub-visual-card .hub-card-subtitle {
+  margin-bottom: 0;
+}
+
+.hub-card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 12px);
+}
+
+.hub-card-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: clamp(0.84rem, 1.08vw, 1.12rem);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.hub-feature-icon {
+  width: clamp(26px, 2.6vw, 34px);
+  height: clamp(26px, 2.6vw, 34px);
+  border-radius: 8px;
+  background: rgba(0, 168, 255, 0.14);
+  border: 1px solid rgba(0, 210, 255, 0.45);
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(0, 168, 255, 0.35);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.hub-feature-icon svg {
+  width: 60%;
+  height: 60%;
+}
+
+.hub-visual-card:hover .hub-feature-icon {
+  background: rgba(0, 210, 255, 0.28);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Columna derecha visual dentro de cada tarjeta del Hub */
+.hub-card-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-company-emblem {
+  position: relative;
+  width: clamp(165px, 17vw, 255px);
+  height: clamp(165px, 17vw, 255px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-emblem-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 210, 255, 0.28);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Estela de brillo tenue recorriendo la órbita */
+.hub-emblem-orbit::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Punto de luz suave en el borde de la estela */
+.hub-emblem-orbit::after {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(224, 242, 254, 0.85);
+  box-shadow: 0 0 8px 2px rgba(0, 210, 255, 0.45);
+  pointer-events: none;
+}
+
+.hub-emblem-orbit.orbit-outer {
+  inset: -10px;
+  animation: hub-orbit-spin 16s linear infinite;
+}
+
+.hub-emblem-orbit.orbit-outer::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 305deg,
+    rgba(56, 189, 248, 0.16) 335deg,
+    rgba(186, 230, 253, 0.65) 356deg,
+    transparent 360deg
+  );
+}
+
+.hub-emblem-orbit.orbit-inner {
+  inset: 8px;
+  border-width: 1.2px;
+  border-style: dashed;
+  border-color: rgba(56, 189, 248, 0.22);
+  animation: hub-orbit-spin-reverse 22s linear infinite;
+}
+
+.hub-emblem-orbit.orbit-inner::before {
+  inset: -1.2px;
+  padding: 1.2px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(186, 230, 253, 0.55) 4deg,
+    rgba(56, 189, 248, 0.14) 26deg,
+    transparent 56deg,
+    transparent 360deg
+  );
+}
+
+.hub-emblem-orbit.orbit-inner::after {
+  width: 3.5px;
+  height: 3.5px;
+  top: -2px;
+  opacity: 0.75;
+}
+
+@keyframes hub-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hub-orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hub-orbit-pulse {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+
+.hub-globe-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(0, 168, 255, 0.35));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hub-visual-card:hover .hub-globe-svg {
+  transform: scale(1.06);
+}
+
+.hub-floating-stat {
+  position: absolute;
+  background: rgba(7, 22, 38, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(0, 210, 255, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 168, 255, 0.35);
+  border-radius: 12px;
+  padding: 5px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.hub-floating-stat.stat-top-right {
+  top: 0;
+  right: -6px;
+}
+
+.hub-floating-stat.stat-bottom-left {
+  bottom: 4px;
+  left: -8px;
+}
+
+.hub-floating-stat .stat-num {
+  color: #38bdf8;
+  font-size: clamp(0.95rem, 1.3vw, 1.3rem);
+  font-weight: 800;
+}
+
+.hub-floating-stat .stat-lbl {
+  color: #ffffff;
+  font-size: clamp(0.55rem, 0.68vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Showcase de Productos dentro de la tarjeta 2 del Hub */
+.hub-products-showcase {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hub-products-aura {
+  position: absolute;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 168, 255, 0.32) 0%, transparent 70%);
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.hub-sw-wheel-badge {
+  position: relative;
+  width: clamp(105px, 11vw, 165px);
+  height: clamp(105px, 11vw, 165px);
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 5px;
+  border: 2px solid rgba(0, 210, 255, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 168, 255, 0.4);
+  transform: translateX(-18%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hub-sw-wheel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+
+.hub-hw-totem-img {
+  position: absolute;
+  right: 4%;
+  height: 92%;
+  max-height: clamp(140px, 16vw, 240px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 18px rgba(0, 168, 255, 0.35));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.hub-visual-card:hover .hub-sw-wheel-badge {
+  transform: translateX(-22%) scale(1.04);
+}
+
+.hub-visual-card:hover .hub-hw-totem-img {
+  transform: translateY(-5px) scale(1.05);
+}
+
+
+/* ==========================================================================
+   PANTALLA: SOBRE LA EMPRESA (#screen-company)
+   Diseño Glassmorphism Oscuro adaptado al ecosistema Sidesys
+   ========================================================================== */
+#screen-company {
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.company-content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 3vh, 36px) clamp(24px, 3.5vw, 56px) clamp(14px, 2vh, 24px);
+  max-width: 1740px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.company-stage-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(18px, 2.2vw, 32px);
+  width: 100%;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.company-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vh, 20px);
+  justify-content: space-between;
+}
+
+.company-map-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tarjeta Base Glassmorphism para la sección Empresa */
+.company-glass-card {
+  background: rgba(8, 25, 48, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(0, 168, 255, 0.32);
+  border-radius: clamp(16px, 1.6vw, 24px);
+  padding: clamp(16px, 2.2vh, 26px) clamp(18px, 2vw, 30px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 168, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bloque 1: Intro Sobre la Empresa */
+.company-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 168, 255, 0.14);
+  border: 1px solid rgba(0, 210, 255, 0.4);
+  color: #38bdf8;
+  font-size: clamp(0.68rem, 0.78vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: clamp(8px, 1vh, 12px);
+}
+
+.company-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00e1ff;
+  box-shadow: 0 0 8px #00e1ff;
+}
+
+.company-main-title {
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin: 0 0 clamp(10px, 1.4vh, 16px) 0;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.7);
+}
+
+.company-main-title span {
+  background: linear-gradient(90deg, #00a8ff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.company-lead-text {
+  color: #cbd5e1;
+  font-size: clamp(0.92rem, 1.12vw, 1.14rem);
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 400;
+}
+
+.company-lead-text strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.company-highlight-phrase {
+  color: #38bdf8;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* Cabecera común de sub-bloques (Experiencia / Certificaciones) */
+.company-section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(12px, 1.6vh, 18px);
+}
+
+.company-block-title {
+  color: #ffffff;
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.company-block-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 168, 255, 0.5) 0%, rgba(0, 168, 255, 0.05) 100%);
+}
+
+.company-cert-footnote {
+  color: #94a3b8;
+  font-size: clamp(0.7rem, 0.8vw, 0.82rem);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* Bloque 2: Experiencia KPIs (25 años y +10 países) */
+.company-kpis-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(12px, 1.5vw, 22px);
+}
+
+.company-kpi-item {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 18px);
+  background: rgba(5, 17, 34, 0.65);
+  border: 1px solid rgba(0, 168, 255, 0.25);
+  border-radius: 16px;
+  padding: clamp(10px, 1.4vh, 16px) clamp(12px, 1.4vw, 18px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.company-kpi-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 210, 255, 0.6);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 168, 255, 0.22);
+}
+
+/* Medalla circular 25 Años */
+.kpi-circle-badge {
+  width: clamp(78px, 9.2vh, 98px);
+  height: clamp(78px, 9.2vh, 98px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #164e87 0%, #0b2545 70%, #071930 100%);
+  border: 2.5px solid #00a8ff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 168, 255, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.kpi-circle-number {
+  color: #ffffff;
+  font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.kpi-circle-unit {
+  color: #38bdf8;
+  font-size: clamp(0.82rem, 1vw, 0.98rem);
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.kpi-circle-sub {
+  color: #cbd5e1;
+  font-size: clamp(0.54rem, 0.65vw, 0.64rem);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Insignia con Laureles: MÁS DE 10 PAÍSES CON PRESENCIA */
+.kpi-laurel-box {
+  min-width: clamp(92px, 10.5vh, 114px);
+  height: clamp(78px, 9.2vh, 98px);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 244, 255, 0.92) 100%);
+  border: 2px solid rgba(0, 168, 255, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 168, 255, 0.28);
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.kpi-laurel-top {
+  color: #0077e6;
+  font-size: clamp(0.55rem, 0.65vw, 0.64rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.kpi-laurel-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 1px 0;
+}
+
+.kpi-laurel-svg {
+  width: clamp(14px, 1.5vw, 18px);
+  height: clamp(26px, 3vh, 34px);
+}
+
+.kpi-laurel-number {
+  color: #0b2545;
+  font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.kpi-laurel-bottom {
+  color: #005bb3;
+  font-size: clamp(0.5rem, 0.58vw, 0.58rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  max-width: 96px;
+}
+
+.kpi-text-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kpi-detail-title {
+  color: #ffffff;
+  font-size: clamp(0.88rem, 1.05vw, 1.05rem);
+  font-weight: 700;
+}
+
+.kpi-detail-desc {
+  color: #94a3b8;
+  font-size: clamp(0.74rem, 0.85vw, 0.85rem);
+  line-height: 1.35;
+}
+
+/* Bloque 3: Certificaciones (TÜV ISO 27001, IRAM/IQNET ISO 9001, Gold Microsoft Partner) */
+.company-certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 1.2vw, 16px);
+}
+
+.cert-badge-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(5, 17, 34, 0.72);
+  border: 1px solid rgba(0, 168, 255, 0.28);
+  border-radius: 14px;
+  padding: clamp(10px, 1.3vh, 14px) clamp(10px, 1.1vw, 14px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cert-badge-card:hover {
+  transform: translateY(-3px);
+  border-color: #00a8ff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 168, 255, 0.25);
+}
+
+.cert-logo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-right: 10px;
+  border-right: 1px solid rgba(0, 168, 255, 0.2);
+}
+
+.cert-tuv-icon {
+  width: clamp(26px, 2.5vw, 34px);
+  height: auto;
+}
+
+.cert-tuv-brand {
+  color: #ffffff;
+  font-size: 0.58rem;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.cert-tuv-pill {
+  margin-top: 2px;
+  background: #0077e6;
+  color: #ffffff;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.cert-dual-seals {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seal-iram,
+.seal-iqnet {
+  width: clamp(36px, 3.4vw, 44px);
+  height: clamp(36px, 3.4vw, 44px);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1.5px solid #38bdf8;
+  background: radial-gradient(circle, #0d3b73 0%, #071d3a 100%);
+  box-shadow: 0 0 10px rgba(0, 168, 255, 0.3);
+}
+
+.seal-iram span {
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.seal-iqnet span {
+  color: #38bdf8;
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.seal-iqnet small {
+  color: #cbd5e1;
+  font-size: 0.34rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.cert-ms-squares {
+  width: clamp(30px, 2.8vw, 38px);
+  height: clamp(30px, 2.8vw, 38px);
+}
+
+.cert-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cert-type-label {
+  color: #94a3b8;
+  font-size: clamp(0.64rem, 0.72vw, 0.74rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cert-gold-tag {
+  color: #fbbf24;
+  font-size: clamp(0.7rem, 0.8vw, 0.82rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cert-standard-code {
+  color: #ffffff;
+  font-size: clamp(0.8rem, 0.94vw, 0.98rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cert-meta-id {
+  color: #38bdf8;
+  font-size: clamp(0.62rem, 0.7vw, 0.72rem);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   COLUMNA DERECHA DE LA EMPRESA: MAPA DE PRESENCIA EN AMÉRICA
+   ========================================================================== */
+.company-map-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.company-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 5;
+}
+
+.company-map-eyebrow {
+  display: block;
+  color: #38bdf8;
+  font-size: clamp(0.66rem, 0.74vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.company-map-title {
+  color: #ffffff;
+  font-size: clamp(1.2rem, 1.6vw, 1.65rem);
+  font-weight: 800;
+  margin: 2px 0 0 0;
+}
+
+/* Leyenda Sidesys vs Partner */
+.company-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(4, 14, 28, 0.78);
+  border: 1px solid rgba(0, 168, 255, 0.35);
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.map-legend-swatch.swatch-sidesys {
+  background: #0b2e59;
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+.map-legend-swatch.swatch-partner {
+  background: linear-gradient(135deg, #00a8ff 0%, #0077e6 100%);
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 0 10px rgba(0, 168, 255, 0.45);
+}
+
+.map-legend-label {
+  color: #ffffff;
+  font-size: clamp(0.8rem, 0.92vw, 0.94rem);
+  font-weight: 700;
+}
+
+/* Escenario interactivo del Mapa */
+.company-map-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(320px, 48vh, 520px);
+  border-radius: 16px;
+  background: radial-gradient(circle at 52% 48%, rgba(0, 168, 255, 0.14) 0%, rgba(4, 14, 28, 0.7) 75%);
+  border: 1px solid rgba(0, 168, 255, 0.2);
+  overflow: hidden;
+  padding: 12px;
+}
+
+.map-tech-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(rgba(0, 168, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 168, 255, 0.16) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.americas-svg-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-height: clamp(340px, 52vh, 530px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.americas-map-svg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: clamp(330px, 50vh, 510px);
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
+}
+
+/* Regiones del mapa: Sidesys (Azul marino intenso con borde cian), Partner (Azul celeste brillante), Neutro */
+.map-region-neutral {
+  fill: rgba(148, 163, 184, 0.22);
+  stroke: rgba(148, 163, 184, 0.4);
+  stroke-width: 1.2;
+}
+
+.map-region-partner {
+  fill: url(#gradPartnerCountry);
+  stroke: #7dd3fc;
+  stroke-width: 1.3;
+  fill-opacity: 0.82;
+  transition: fill-opacity 0.25s ease;
+}
+
+.map-region-sidesys {
+  fill: url(#gradSidesysCountry);
+  stroke: #00e1ff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.4));
+  transition: fill 0.25s ease, transform 0.25s ease;
+}
+
+.map-region-sidesys:hover {
+  fill: #134b8a;
+}
+
+.map-node-dot {
+  fill: #00e1ff;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.map-node-pulse {
+  fill: none;
+  stroke: #00e1ff;
+  stroke-width: 1.5;
+  opacity: 0.7;
+  animation: map-pulse-ring 2.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes map-pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Etiquetas de los 10 Países alrededor del mapa */
+.map-countries-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.map-country-list {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.8vh, 9px);
+  pointer-events: auto;
+}
+
+.map-country-list.list-left {
+  left: clamp(12px, 1.5vw, 24px);
+  top: 52%;
+  transform: translateY(-50%);
+}
+
+.map-country-list.list-right-top {
+  right: clamp(12px, 1.5vw, 24px);
+  top: 28%;
+}
+
+.map-country-list.list-right-bottom {
+  right: clamp(12px, 1.5vw, 24px);
+  bottom: 10%;
+}
+
+.map-country-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(7, 22, 42, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 168, 255, 0.42);
+  color: #ffffff;
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
+  font-weight: 700;
+  padding: 5px 13px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 12px rgba(0, 168, 255, 0.18);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  white-space: nowrap;
+}
+
+.map-country-chip:hover {
+  transform: translateX(3px) scale(1.04);
+  border-color: #00e1ff;
+  background: rgba(11, 46, 89, 0.95);
+}
+
+.map-country-chip .chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00e1ff;
+  box-shadow: 0 0 8px #00e1ff;
+  flex-shrink: 0;
+}
+
+.map-country-chip.chip-hq {
+  border-color: rgba(0, 225, 255, 0.75);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 225, 255, 0.35);
+}
+
+/* ==========================================================================
+   RESPONSIVE / ORIENTACIÓN VERTICAL (9:16 PORTRAIT) PARA HUB Y LA EMPRESA
+   ========================================================================== */
+@media (orientation: portrait) {
+  .company-content-wrapper {
+    padding-top: clamp(108px, 12vh, 145px) !important;
+    padding-left: clamp(16px, 3vw, 32px) !important;
+    padding-right: clamp(16px, 3vw, 32px) !important;
+    justify-content: flex-start;
+  }
+
+  .company-stage-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .company-certs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .company-map-stage {
+    min-height: clamp(300px, 34vh, 420px);
+  }
+}
+
+@media (max-width: 960px) {
+  .company-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-certs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-kpis-row {
+    grid-template-columns: 1fr;
+  }
 }

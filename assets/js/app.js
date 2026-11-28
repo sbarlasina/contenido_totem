@@ -81,7 +81,6 @@ class TotemKioskApp {
     this.setupDraggableFloatingLogos();
     this.updateOrientationBadge();
     this.initFallbackCanvas();
-    this.startInactivityMonitoring();
     this.discoveredPlaylists = { horizontal: [], vertical: [] };
     this.scanAllVideos().finally(() => this.startAttractPlayback());
   }
@@ -242,7 +241,7 @@ class TotemKioskApp {
       window.addEventListener(evt, () => this.handleUserActivity(), { passive: true });
     });
 
-    // Clic / toque en pantalla de inicio para entrar a categorías
+    // Clic / toque en pantalla de inicio para entrar al Hub Principal
     const screenAttract = document.getElementById('screen-attract');
     if (screenAttract) {
       screenAttract.addEventListener('click', (e) => {
@@ -250,7 +249,7 @@ class TotemKioskApp {
         if (e.target.closest('.floating-logo-card') || e.target.closest('.attract-touch-banner')) {
           return;
         }
-        this.navigateTo('screen-categories');
+        this.navigateTo('screen-hub');
       });
     }
 
@@ -582,18 +581,6 @@ class TotemKioskApp {
             </svg>
             <span>Volver a Equipos</span>
           </button>
-
-          <div class="inactivity-status-box" title="Tiempo antes de volver a la pantalla de espera por inactividad">
-            <div class="inactivity-timer-pie">
-              <svg viewBox="0 0 36 36">
-                <path class="timer-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                <path class="timer-circle-progress" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-              </svg>
-            </div>
-            <div class="inactivity-text">
-              Regreso automático en <span class="inactivity-countdown">${this.inactivitySecondsRemaining}s</span>
-            </div>
-          </div>
         </footer>
       `;
 
@@ -707,7 +694,7 @@ class TotemKioskApp {
         // Si fue una pulsación/clic breve (sin arrastre):
         if (movedDistance <= 8) {
           if (canNavigateOnClick) {
-            this.navigateTo('screen-categories');
+            this.navigateTo('screen-hub');
           } else if (openPrintOnClick) {
             this.openPrintModal();
           }
@@ -1217,55 +1204,19 @@ class TotemKioskApp {
   }
 
   /**
-   * GESTIÓN DEL TEMPORIZADOR DE INACTIVIDAD
+   * GESTIÓN DEL TEMPORIZADOR DE INACTIVIDAD (Deshabilitado para modo presentación)
    */
   startInactivityMonitoring() {
-    this.inactivityInterval = setInterval(() => {
-      const isPrintModalOpen = document.body.classList.contains('modal-imprimir-open');
-      if (this.currentScreen !== 'screen-attract' || isPrintModalOpen) {
-        this.inactivitySecondsRemaining--;
-        this.updateInactivityUI();
-
-        if (this.inactivitySecondsRemaining <= 0) {
-          console.log('[Totem] Tiempo de inactividad alcanzado. Volviendo a pantalla de inicio.');
-          if (isPrintModalOpen) {
-            this.closePrintModal();
-          }
-          this.navigateTo('screen-attract');
-        }
-      }
-    }, 1000);
+    // Sin regreso automático a la pantalla de inicio
   }
 
-  handleUserActivity() {
-    const isPrintModalOpen = document.body.classList.contains('modal-imprimir-open');
-    if (this.currentScreen !== 'screen-attract' || isPrintModalOpen) {
-      this.resetInactivityTimer();
-    }
-  }
+  handleUserActivity() {}
 
-  resetInactivityTimer() {
-    this.inactivitySecondsRemaining = this.config.inactivityTimeoutSeconds;
-    this.updateInactivityUI();
-  }
+  resetInactivityTimer() {}
 
-  stopInactivityCountdown() {
-    this.inactivitySecondsRemaining = this.config.inactivityTimeoutSeconds;
-    this.updateInactivityUI();
-  }
+  stopInactivityCountdown() {}
 
-  updateInactivityUI() {
-    document.querySelectorAll('.inactivity-countdown').forEach(el => {
-      el.textContent = `${this.inactivitySecondsRemaining}s`;
-    });
-
-    const total = this.config.inactivityTimeoutSeconds || 45;
-    const progress = Math.max(0, Math.min(100, (this.inactivitySecondsRemaining / total) * 100));
-    const offset = `${100 - progress}`;
-    document.querySelectorAll('.timer-circle-progress').forEach(el => {
-      el.style.strokeDashoffset = offset;
-    });
-  }
+  updateInactivityUI() {}
 }
 
 // Inicializar cuando el DOM esté listo
