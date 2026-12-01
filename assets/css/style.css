@@ -4844,11 +4844,11 @@ body.modal-imprimir-open .floating-logo-card,
 .company-kpi-item {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.3vw, 18px);
+  justify-content: center;
   background: rgba(5, 17, 34, 0.65);
   border: 1px solid rgba(0, 168, 255, 0.25);
   border-radius: 16px;
-  padding: clamp(10px, 1.4vh, 16px) clamp(12px, 1.4vw, 18px);
+  padding: clamp(14px, 2vh, 22px) clamp(14px, 1.5vw, 22px);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -4858,53 +4858,56 @@ body.modal-imprimir-open .floating-logo-card,
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 168, 255, 0.22);
 }
 
-/* Medalla circular 25 Años */
+/* Insignia cuadrada 25 Años (mismo formato que Más de 10 Países) */
 .kpi-circle-badge {
-  width: clamp(78px, 9.2vh, 98px);
-  height: clamp(78px, 9.2vh, 98px);
-  border-radius: 50%;
+  width: clamp(142px, 16.5vh, 180px);
+  height: clamp(124px, 14.5vh, 158px);
+  border-radius: 20px;
   background: radial-gradient(circle at 35% 30%, #164e87 0%, #0b2545 70%, #071930 100%);
   border: 2.5px solid #00a8ff;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 168, 255, 0.4);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 168, 255, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   text-align: center;
+  padding: 10px 12px;
+  box-sizing: border-box;
   line-height: 1;
 }
 
 .kpi-circle-number {
   color: #ffffff;
-  font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+  font-size: clamp(2.2rem, 3.2vw, 3.1rem);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 
 .kpi-circle-unit {
   color: #38bdf8;
-  font-size: clamp(0.82rem, 1vw, 0.98rem);
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
   font-weight: 700;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .kpi-circle-sub {
   color: #cbd5e1;
-  font-size: clamp(0.54rem, 0.65vw, 0.64rem);
+  font-size: clamp(0.68rem, 0.82vw, 0.82rem);
   font-weight: 500;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
-/* Insignia con Laureles: MÁS DE 10 PAÍSES CON PRESENCIA */
+/* Insignia con Laureles: MÁS DE 10 PAÍSES CON PRESENCIA (agrandada y contenida) */
 .kpi-laurel-box {
-  min-width: clamp(92px, 10.5vh, 114px);
-  height: clamp(78px, 9.2vh, 98px);
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 244, 255, 0.92) 100%);
-  border: 2px solid rgba(0, 168, 255, 0.55);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 168, 255, 0.28);
-  padding: 6px 10px;
+  width: clamp(142px, 16.5vh, 180px);
+  height: clamp(124px, 14.5vh, 158px);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(235, 244, 255, 0.93) 100%);
+  border: 2.5px solid rgba(0, 168, 255, 0.65);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 168, 255, 0.35);
+  padding: 10px 12px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4915,7 +4918,7 @@ body.modal-imprimir-open .floating-logo-card,
 
 .kpi-laurel-top {
   color: #0077e6;
-  font-size: clamp(0.55rem, 0.65vw, 0.64rem);
+  font-size: clamp(0.68rem, 0.8vw, 0.82rem);
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -4924,18 +4927,18 @@ body.modal-imprimir-open .floating-logo-card,
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  margin: 1px 0;
+  gap: 5px;
+  margin: 3px 0;
 }
 
 .kpi-laurel-svg {
-  width: clamp(14px, 1.5vw, 18px);
-  height: clamp(26px, 3vh, 34px);
+  width: clamp(18px, 2vw, 24px);
+  height: clamp(32px, 4vh, 44px);
 }
 
 .kpi-laurel-number {
   color: #0b2545;
-  font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+  font-size: clamp(2.2rem, 3.2vw, 3.1rem);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -4943,11 +4946,11 @@ body.modal-imprimir-open .floating-logo-card,
 
 .kpi-laurel-bottom {
   color: #005bb3;
-  font-size: clamp(0.5rem, 0.58vw, 0.58rem);
+  font-size: clamp(0.62rem, 0.72vw, 0.72rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: 0.03em;
-  max-width: 96px;
+  max-width: 100%;
 }
 
 .kpi-text-detail {
@@ -4968,11 +4971,11 @@ body.modal-imprimir-open .floating-logo-card,
   line-height: 1.35;
 }
 
-/* Bloque 3: Certificaciones (TÜV ISO 27001, IRAM/IQNET ISO 9001, Gold Microsoft Partner) */
+/* Bloque 3: Certificaciones (2 tarjetas ISO con igual ancho que Experiencia) */
 .company-certs-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(10px, 1.2vw, 16px);
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(12px, 1.5vw, 22px);
 }
 
 .cert-badge-card {
@@ -5080,12 +5083,45 @@ body.modal-imprimir-open .floating-logo-card,
   min-width: 0;
 }
 
+.cert-iso-card {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: clamp(8px, 1.1vh, 12px);
+  padding: clamp(12px, 1.5vh, 16px) clamp(12px, 1.3vw, 18px);
+}
+
+.cert-info-centered {
+  align-items: center;
+  gap: 3px;
+}
+
+.cert-official-img-wrap {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.cert-official-img {
+  width: 100%;
+  height: clamp(68px, 9.5vh, 102px);
+  object-fit: contain;
+  display: block;
+}
+
 .cert-type-label {
   color: #94a3b8;
-  font-size: clamp(0.64rem, 0.72vw, 0.74rem);
+  font-size: clamp(0.68rem, 0.78vw, 0.8rem);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .cert-gold-tag {
@@ -5219,20 +5255,48 @@ body.modal-imprimir-open .floating-logo-card,
 .americas-svg-container {
   position: relative;
   z-index: 2;
-  width: 100%;
+  width: auto;
   height: 100%;
-  max-height: clamp(340px, 52vh, 530px);
+  max-width: 100%;
+  max-height: clamp(360px, 54vh, 560px);
+  aspect-ratio: 760 / 600;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.company-globe-orbits {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 75%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.company-globe-orbits .hub-emblem-orbit.orbit-outer {
+  inset: -16px;
+}
+
+.company-globe-orbits .hub-emblem-orbit.orbit-inner {
+  inset: -6px;
+}
+
 .americas-map-svg {
-  width: auto;
+  width: 100%;
   height: 100%;
-  max-width: 100%;
-  max-height: clamp(330px, 50vh, 510px);
+  display: block;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.75));
+}
+
+.map-leader-lines {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.75);
+  stroke-width: 1.85;
+  stroke-dasharray: 5 4;
+  filter: drop-shadow(0 0 4px rgba(0, 210, 255, 0.5));
 }
 
 /* Regiones del mapa: Sidesys (Azul marino intenso con borde cian), Partner (Azul celeste brillante), Neutro */
@@ -5306,19 +5370,19 @@ body.modal-imprimir-open .floating-logo-card,
 }
 
 .map-country-list.list-left {
-  left: clamp(12px, 1.5vw, 24px);
+  left: 0;
   top: 52%;
   transform: translateY(-50%);
 }
 
 .map-country-list.list-right-top {
-  right: clamp(12px, 1.5vw, 24px);
-  top: 28%;
+  right: 0;
+  top: 29.5%;
 }
 
 .map-country-list.list-right-bottom {
-  right: clamp(12px, 1.5vw, 24px);
-  bottom: 10%;
+  right: 0;
+  bottom: 13.5%;
 }
 
 .map-country-chip {
@@ -5376,7 +5440,7 @@ body.modal-imprimir-open .floating-logo-card,
   }
 
   .company-certs-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .company-map-stage {
