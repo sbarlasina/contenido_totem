@@ -3336,12 +3336,12 @@ body {
   .hw-detail-stage {
     grid-template-columns: 1fr 1.15fr;
     grid-template-rows: auto 1fr;
-    gap: clamp(10px, 2vh, 18px) clamp(16px, 3vw, 32px);
+    gap: clamp(3px, 0.6vh, 6px) clamp(16px, 3vw, 32px);
     max-width: 900px;
     width: 100%;
     height: auto;
     min-height: 100%;
-    align-items: center;
+    align-items: start;
   }
 
   .hw-detail-card-col {
@@ -3350,7 +3350,7 @@ body {
     display: flex;
     justify-content: center;
     margin-top: 0;
-    margin-bottom: clamp(4px, 1vh, 12px);
+    margin-bottom: 0;
   }
 
   .hw-detail-card-frame {
@@ -3363,13 +3363,14 @@ body {
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .hw-detail-device-stage {
     height: clamp(240px, 36dvh, 460px);
     max-height: none;
     width: 100%;
+    justify-content: flex-start;
   }
 
   .hw-detail-device-img {
@@ -3419,7 +3420,7 @@ body {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 14px;
+    gap: 4px;
     height: auto;
     min-height: 0;
   }
@@ -3435,18 +3436,20 @@ body {
 
   .hw-detail-device-col {
     flex-shrink: 0;
+    align-items: flex-start;
   }
 
   .hw-detail-device-stage {
-    height: calc(100dvh - 285px);
+    height: calc(100dvh - 275px);
     min-height: 250px;
     max-height: none;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-top: 0;
   }
 
   .hw-detail-device-img {
-    height: 92%;
-    max-height: 92%;
+    height: 95%;
+    max-height: 95%;
     width: auto;
     max-width: 92%;
     transform: none;
