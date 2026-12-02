@@ -315,13 +315,24 @@ class TotemKioskApp {
     if (this.dom.video) {
       this.dom.video.addEventListener('ended', () => {
         console.log('[Totem] Video finalizado. Pasando al siguiente elemento.');
+        this.consecutiveFailures = 0;
         this.nextPlaylistItem();
+      });
+
+      this.dom.video.addEventListener('playing', () => {
+        clearTimeout(this.videoLoadTimer);
+        this.consecutiveFailures = 0;
+        this.dom.video.style.zIndex = '3';
+        this.dom.video.style.opacity = '1';
+        if (this.dom.image) {
+          this.dom.image.style.opacity = '0';
+          this.dom.image.style.zIndex = '1';
+        }
       });
 
       this.dom.video.addEventListener('error', (err) => {
         console.warn('[Totem] No se pudo cargar el video especificado en la lista. Pasando al siguiente.', err);
-        this.showMediaErrorFeedback();
-        setTimeout(() => this.nextPlaylistItem(), 3000);
+        this.handleMediaFailure();
       });
     }
 
@@ -1009,26 +1020,36 @@ class TotemKioskApp {
   }
 
   /**
-   * Reproduce un video secuencial
+   * Reproduce un video secuencial (con soporte móvil y sin pantallas en blanco)
    */
   playVideo(src) {
     clearTimeout(this.imageTimer);
+    clearTimeout(this.videoLoadTimer);
 
-    if (this.dom.image) {
-      this.dom.image.style.opacity = '0';
-      this.dom.image.style.zIndex = '1';
+    if (!this.dom.video) {
+      this.handleMediaFailure();
+      return;
     }
 
-    if (!this.dom.video) return;
-
     const video = this.dom.video;
+    // Mantener el video oculto hasta que comience a reproducir el primer cuadro (evita pantalla negra al cargar)
+    video.style.opacity = '0';
     video.style.zIndex = '3';
-    video.style.opacity = '1';
     video.muted = true;
     video.defaultMuted = true;
+    video.playsInline = true;
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
     video.setAttribute('autoplay', '');
+
+    // Timeout de seguridad por si la red móvil tarda demasiado en iniciar el video
+    this.videoLoadTimer = setTimeout(() => {
+      if (video.paused || video.readyState < 2) {
+        console.warn(`[Totem] Tiempo de espera agotado para video '${src}'. Saltando al siguiente.`);
+        this.handleMediaFailure();
+      }
+    }, 8000);
 
     // Asignar ruta si difiere
     const fullUrl = new URL(src, window.location.href).href;
@@ -1044,20 +1065,23 @@ class TotemKioskApp {
       playPromise.then(() => {
         console.log(`[Totem] Reproduciendo video: ${src}`);
       }).catch(error => {
-        console.warn(`[Totem] Auto-play del video '${src}' no pudo iniciarse de inmediato:`, error);
-        clearTimeout(this.imageTimer);
-        this.imageTimer = setTimeout(() => {
-          this.nextPlaylistItem();
-        }, 4000);
+        console.warn(`[Totem] Auto-play del video '${src}' bloqueado o diferido en móvil:`, error);
+        // Reintentar silenciado explícitamente o saltar inmediatamente al siguiente elemento sin dejar pantalla negra
+        video.muted = true;
+        const retry = video.play();
+        if (retry && typeof retry.catch === 'function') {
+          retry.catch(() => this.handleMediaFailure());
+        }
       });
     }
   }
 
   /**
-   * Muestra una imagen secuencial con temporizador
+   * Muestra una imagen secuencial con temporizador (salta inmediatamente si falta el archivo)
    */
   playImage(src, durationSeconds) {
     clearTimeout(this.imageTimer);
+    clearTimeout(this.videoLoadTimer);
 
     if (this.dom.video) {
       try {
@@ -1067,27 +1091,29 @@ class TotemKioskApp {
       this.dom.video.style.zIndex = '1';
     }
 
-    if (!this.dom.image) return;
+    if (!this.dom.image) {
+      this.handleMediaFailure();
+      return;
+    }
 
     const img = this.dom.image;
     img.style.zIndex = '3';
 
     img.onload = () => {
+      this.consecutiveFailures = 0;
       img.style.opacity = '1';
     };
 
     img.onerror = (e) => {
-      console.warn(`[Totem] No se pudo cargar la imagen: ${src}`, e);
-      img.style.opacity = '0';
-      this.showFallbackVisual();
-      clearTimeout(this.imageTimer);
-      this.imageTimer = setTimeout(() => this.nextPlaylistItem(), 3000);
+      console.warn(`[Totem] No se pudo cargar la imagen: ${src}. Saltando inmediatamente al siguiente.`, e);
+      this.handleMediaFailure();
     };
 
     img.src = src;
 
     // Si ya estaba en caché o completa en memoria, activar opacidad inmediatamente
     if (img.complete && img.naturalWidth > 0) {
+      this.consecutiveFailures = 0;
       img.style.opacity = '1';
     }
 
@@ -1095,6 +1121,31 @@ class TotemKioskApp {
     this.imageTimer = setTimeout(() => {
       this.nextPlaylistItem();
     }, (durationSeconds || 8) * 1000);
+  }
+
+  /**
+   * Maneja fallos de carga o reproducción saltando inmediatamente al siguiente elemento
+   * sin mostrar pantalla en blanco, y deteniendo el bucle si toda la lista falla.
+   */
+  handleMediaFailure() {
+    clearTimeout(this.imageTimer);
+    clearTimeout(this.videoLoadTimer);
+
+    const playlist = this.getActivePlaylist();
+    if (!playlist || playlist.length === 0) {
+      this.showFallbackVisual();
+      return;
+    }
+
+    this.consecutiveFailures = (this.consecutiveFailures || 0) + 1;
+    if (this.consecutiveFailures >= playlist.length) {
+      console.warn('[Totem] Ningún elemento de la lista pudo reproducirse. Mostrando fondo animado.');
+      this.consecutiveFailures = 0;
+      this.showFallbackVisual();
+      return;
+    }
+
+    this.nextPlaylistItem();
   }
 
   /**
