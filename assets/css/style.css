@@ -3407,35 +3407,63 @@ body {
 }
 
 @media (orientation: portrait) and (max-width: 640px) {
+  .hw-detail-content-wrapper {
+    padding: 12px 14px 28px !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    overflow-y: auto !important;
+  }
+
   .hw-detail-stage {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 14px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .hw-detail-card-col {
+    flex-shrink: 0;
+    margin: 0;
   }
 
   .hw-detail-card-frame {
     max-width: 100%;
   }
 
-  .hw-detail-device-col,
-  .hw-detail-specs-col {
-    grid-column: 1 / -1;
+  .hw-detail-device-col {
+    flex-shrink: 0;
   }
 
   .hw-detail-device-stage {
-    height: clamp(220px, 34dvh, 300px);
+    height: calc(100dvh - 285px);
+    min-height: 250px;
+    max-height: none;
+    justify-content: center;
   }
 
   .hw-detail-device-img {
+    height: 92%;
+    max-height: 92%;
+    width: auto;
+    max-width: 92%;
     transform: none;
   }
 
+  .hw-detail-specs-col {
+    flex-shrink: 0;
+    padding-top: 6px;
+  }
+
   .hw-detail-specs-box {
-    padding: 16px 14px;
+    padding: 18px 14px;
     border-radius: 16px;
   }
 
   .hw-detail-specs-title {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     margin-bottom: 12px;
   }
 
@@ -3444,8 +3472,8 @@ body {
   }
 
   .hw-detail-spec-item {
-    font-size: 0.9rem;
-    padding: 9px 12px;
+    font-size: 0.92rem;
+    padding: 10px 12px;
     gap: 10px;
   }
 }
